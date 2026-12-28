@@ -38,11 +38,12 @@ Last updated: 2026-12-28
 | 03-Advanced | 06.GroupChat | Yes | Yes | Yes, on 2026-12-28 |
 | 03-Advanced | 07.HumanApproval | Yes | Yes | Yes, on 2026-12-28 |
 | 03-Advanced | 08.Checkpoints | Yes | Yes | Uses no model |
+| 04-Capstone | 01.SupportAssistant | Yes | Yes | Yes, on 2026-12-28 |
 
 ## Next steps
 
-1. Build the capstone, a support assistant, in `src/04-Capstone`.
-2. Choose a license. MIT is suggested.
+1. Choose a license. MIT is suggested.
+2. Improve the lessons with what learners find difficult.
 
 ## Decisions
 

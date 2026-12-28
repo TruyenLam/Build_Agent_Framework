@@ -1,6 +1,6 @@
 # Learning path
 
-Follow the lessons in order. Each one adds one new idea. The capstone is not written yet.
+Follow the lessons in order. Each one adds one new idea.
 
 ## Start here
 
@@ -42,6 +42,8 @@ Follow the lessons in order. Each one adds one new idea. The capstone is not wri
 | [07. Human approval in a workflow](../src/03-Advanced/07.HumanApproval/README.md) | Wait for a person in the middle of a workflow |
 | [08. Checkpoints](../src/03-Advanced/08.Checkpoints/README.md) | Continue a workflow after a stop |
 
-## Capstone
+## Capstone: a complete program
 
-Planned: a complete support assistant that combines tools, memory, documents and several agents.
+| Lesson | What you learn |
+|---|---|
+| [01. Support assistant](../src/04-Capstone/01.SupportAssistant/README.md) | Combine tools, memory, documents, approval and two agents |

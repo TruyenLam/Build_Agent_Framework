@@ -101,8 +101,10 @@ internal sealed class FakeModelServer : IAsyncDisposable
         JsonArray messages = request["messages"]!.AsArray();
         JsonNode last = messages[^1]!;
 
-        string text = request["response_format"] is not null
-            ? """{"name":"Pancakes","servings":4,"minutes":20,"ingredients":["flour","milk","eggs"]}"""
+        string text = request["response_format"] is JsonNode format
+            ? format.ToJsonString().Contains("solved")
+                ? """{"subject":"Refund of a tent","summary":"The customer got a refund.","solved":true}"""
+                : """{"name":"Pancakes","servings":4,"minutes":20,"ingredients":["flour","milk","eggs"]}"""
             : last["role"]!.GetValue<string>() == "tool" ? $"Tool said: {ReadText(last)}" : $"Fake answer after {messages.Count} messages.";
 
         return new JsonObject { ["role"] = "assistant", ["content"] = text };

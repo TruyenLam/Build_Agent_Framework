@@ -36,6 +36,9 @@ flowchart LR
         A7["07.HumanApproval"]
         A8["08.Checkpoints"]
     end
+    subgraph L4["04-Capstone"]
+        C1["01.SupportAssistant"]
+    end
     Shared["Shared: ModelClient"]
     Packages["NuGet packages:<br/>Microsoft.Agents.AI<br/>Microsoft.Agents.AI.Workflows<br/>Microsoft.Extensions.AI.OpenAI"]
     Tests["Lessons.Tests"]
@@ -44,11 +47,13 @@ flowchart LR
     L1 --> Shared
     L2 --> Shared
     L3 --> Shared
+    L4 --> Shared
     Shared --> Packages
     Tests -. "runs each lesson" .-> L0
     Tests -.-> L1
     Tests -.-> L2
     Tests -.-> L3
+    Tests -.-> L4
 ```
 
 No lesson uses another lesson. `03.AgentHarness` and `03.Hosting` each add one package of their own: `Microsoft.Agents.AI.Harness` and `Microsoft.Agents.AI.Hosting`. `01.FirstWorkflow` and `08.Checkpoints` get their packages through `Shared` but never call a model.
@@ -100,6 +105,7 @@ sequenceDiagram
 | [06.GroupChat](../src/03-Advanced/06.GroupChat/Program.cs) | `CreateGroupChatBuilderWith`, `RoundRobinGroupChatManager` |
 | [07.HumanApproval](../src/03-Advanced/07.HumanApproval/Program.cs) | `RequestPort`, `RequestInfoEvent`, `SendResponseAsync` |
 | [08.Checkpoints](../src/03-Advanced/08.Checkpoints/Program.cs) | `CheckpointManager`, `FileSystemJsonCheckpointStore`, `ResumeStreamingAsync` |
+| [01.SupportAssistant](../src/04-Capstone/01.SupportAssistant/Program.cs) | Tools, approval, documents, memory, a saved session and structured output together |
 
 ## Other files
 

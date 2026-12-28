@@ -47,6 +47,6 @@ Make the `Pay` step fail instead of `Ship`. Which steps does the second run repe
 
 ## Next
 
-This is the last lesson for now. See what comes next in the [learning path](../../../docs/learning-path.md).
+Next lesson: [Capstone, 01. Support assistant](../../04-Capstone/01.SupportAssistant/README.md)
 
 To read more: [Checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)

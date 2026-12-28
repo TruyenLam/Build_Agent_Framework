@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in ten weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in eleven weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -164,19 +164,31 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 </details>
 
-## Week 10: people, restarts and your own project
+## Week 10: people and restarts
 
 - Do [07.HumanApproval](../src/03-Advanced/07.HumanApproval/README.md)
 - Do [08.Checkpoints](../src/03-Advanced/08.Checkpoints/README.md)
 - Answer: Where does a workflow wait for a person?
 - Answer: What happens to a step that was not finished when the program stopped?
-- Build a small project of your own, with at least one tool and one session
 
 <details>
 <summary>Show the answers</summary>
 
 - At a request port. It continues when your program sends the response.
 - It runs again from its beginning, so it must be safe to repeat.
+
+</details>
+
+## Week 11: a complete program and your own project
+
+- Do [01.SupportAssistant](../src/04-Capstone/01.SupportAssistant/README.md)
+- Answer: Why does the refund tool check the rules, when an employee also approves the refund?
+- Build a small project of your own, with at least one tool and one session
+
+<details>
+<summary>Show the answer</summary>
+
+- The model can choose a wrong order, and a person can say yes too quickly. A rule in code always applies.
 
 </details>
 
@@ -196,4 +208,4 @@ Then compare your `my-progress.md` with the template and add the new steps.
 
 ## What comes next
 
-More lessons are planned. See the [learning path](learning-path.md).
+The [learning path](learning-path.md) lists all lessons. To go further, read the [documentation of Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/).

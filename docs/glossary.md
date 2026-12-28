@@ -7,6 +7,7 @@ The new words from all lessons, in alphabetical order.
 | Agent | A language model with instructions, and later also tools and memory. |
 | Approval | A yes or no from a person before a tool runs. |
 | Background agent | An agent that works on a task while the main agent continues. |
+| Capstone | A last project in which you use everything you have learned. |
 | Checkpoint | A saved copy of the state of a workflow after a step. |
 | Concurrent | At the same time. |
 | Context provider | A class that gives the agent extra information or tools before each answer. |

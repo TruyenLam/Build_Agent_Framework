@@ -57,11 +57,16 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] 03-Advanced, 06.GroupChat
 - [ ] Answer the questions of week 9
 
-## Week 10: people, restarts and your own project
+## Week 10: people and restarts
 
 - [ ] 03-Advanced, 07.HumanApproval
 - [ ] 03-Advanced, 08.Checkpoints
 - [ ] Answer the questions of week 10
+
+## Week 11: a complete program and your own project
+
+- [ ] 04-Capstone, 01.SupportAssistant
+- [ ] Answer the question of week 11
 - [ ] Build a small project of my own
 
 ## My notes

@@ -332,6 +332,56 @@ public class LessonTests
         Assert.Empty(server.Requests);
     }
 
+    [Theory]
+    [InlineData(1001, "y", "Refunded 120 euros")]
+    [InlineData(1001, "n", "The shop said no")]
+    [InlineData(1002, "y", "older than 45 days")]
+    [InlineData(2001, "y", "no order with that number")]
+    public async Task SupportAssistant_refunds_only_when_the_rules_and_a_person_allow_it(int order, string answer, string result)
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "04-Capstone/01.SupportAssistant",
+            input: string.Join(Environment.NewLine, "How many days do I have to return a product?", "I want a refund.", answer, "exit", ""),
+            script: [null, new ToolCall("RefundOrder", $$"""{"orderNumber":{{order}}}"""), null]);
+
+        JsonNode[] requests = [.. server.Requests];
+        Assert.Contains("within 45 days", requests[0].ToJsonString());
+        Assert.Contains(result, requests[2].ToJsonString());
+        Assert.Equal(result.StartsWith("Refunded", StringComparison.Ordinal), output.Contains("[tool] Refund of 120 euros for order 1001"));
+        Assert.Contains("Subject: Refund of a tent", output);
+        Assert.Contains("I want a refund.", requests[3].ToJsonString());
+    }
+
+    [Fact]
+    public async Task SupportAssistant_shows_only_the_orders_of_the_customer()
+    {
+        (_, FakeModelServer server) = await RunAsync(
+            "04-Capstone/01.SupportAssistant",
+            input: $"What did I order?{Environment.NewLine}",
+            script: [new ToolCall("GetOrders", "{}"), null]);
+
+        string last = server.Requests.Last().ToJsonString();
+        Assert.Contains("Tent for two people", last);
+        Assert.DoesNotContain("Backpack,", last);
+    }
+
+    [Fact]
+    public async Task SupportAssistant_continues_after_a_restart_and_keeps_its_memory()
+    {
+        // The input ends without "exit", as if the window was closed.
+        (string output, FakeModelServer server) = await RunAsync(
+            "04-Capstone/01.SupportAssistant",
+            input: $"I always camp with my dog.{Environment.NewLine}",
+            runs: 2,
+            script: [new ToolCall("Remember", """{"fact":"The customer camps with a dog."}"""), null, null]);
+
+        Assert.Contains("Welcome back!", output);
+        JsonNode[] requests = [.. server.Requests];
+        Assert.Equal(3, requests.Length);
+        Assert.Contains("The customer camps with a dog.", requests[2]["messages"]![0]!["content"]!.ToString());
+        Assert.Equal(3, requests[2].ToJsonString().Split("I always camp with my dog.").Length);
+    }
+
     [Fact]
     public void A_missing_key_gives_a_clear_message()
     {
@@ -459,7 +509,7 @@ public class LessonTests
             File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
         }
 
-        foreach (string directory in Directory.GetDirectories(from).Where(directory => Path.GetFileName(directory) != "checkpoints"))
+        foreach (string directory in Directory.GetDirectories(from).Where(directory => Path.GetFileName(directory) is not ("checkpoints" or "data")))
         {
             CopyDirectory(directory, Directory.CreateDirectory(Path.Combine(to, Path.GetFileName(directory))).FullName);
         }

@@ -64,9 +64,15 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | [07. Human approval in a workflow](src/03-Advanced/07.HumanApproval/README.md) | Wait for a person in the middle of a workflow |
 | [08. Checkpoints](src/03-Advanced/08.Checkpoints/README.md) | Continue a workflow after a stop |
 
+## Capstone: a complete program
+
+| Lesson | What you learn |
+|---|---|
+| [01. Support assistant](src/04-Capstone/01.SupportAssistant/README.md) | Combine tools, memory, documents, approval and two agents |
+
 To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 
-More lessons are planned. See the [learning path](docs/learning-path.md). For AI terms you do not know, see the [glossary](docs/glossary.md).
+For AI terms you do not know, see the [glossary](docs/glossary.md).
 
 ## How the repository is organised
 

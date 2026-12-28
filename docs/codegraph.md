@@ -18,10 +18,13 @@ flowchart LR
     end
     subgraph L2["02-Intermediate"]
         I1["01.StructuredOutput"]
+        I2["02.Memory"]
+        I3["03.AgentHarness"]
     end
     subgraph L3["03-Advanced"]
         A1["01.FirstWorkflow"]
         A2["02.SequentialAgents"]
+        A3["03.Hosting"]
     end
     Shared["Shared: ModelClient"]
     Packages["NuGet packages:<br/>Microsoft.Agents.AI<br/>Microsoft.Agents.AI.Workflows<br/>Microsoft.Extensions.AI.OpenAI"]
@@ -38,7 +41,7 @@ flowchart LR
     Tests -.-> L3
 ```
 
-No lesson uses another lesson. `01.FirstWorkflow` gets its packages through `Shared` but never calls a model.
+No lesson uses another lesson. `03.AgentHarness` and `03.Hosting` each add one package of their own: `Microsoft.Agents.AI.Harness` and `Microsoft.Agents.AI.Hosting`. `01.FirstWorkflow` gets its packages through `Shared` but never calls a model.
 
 ## What happens when you run a lesson
 
@@ -72,8 +75,11 @@ sequenceDiagram
 | [02.Tools](../src/01-Basics/02.Tools/Program.cs) | `AIFunctionFactory`, `[Description]` |
 | [03.Conversations](../src/01-Basics/03.Conversations/Program.cs) | `AgentSession`, `SerializeSessionAsync`, `DeserializeSessionAsync` |
 | [01.StructuredOutput](../src/02-Intermediate/01.StructuredOutput/Program.cs) | `RunAsync<T>`, `AgentResponse<T>` |
+| [02.Memory](../src/02-Intermediate/02.Memory/Program.cs) | `AIContextProvider`, `AIContext`, `ChatClientAgentOptions` |
+| [03.AgentHarness](../src/02-Intermediate/03.AgentHarness/Program.cs) | `AsHarnessAgent`, `TodoProvider`, `AgentModeProvider` |
 | [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/Program.cs) | `WorkflowBuilder`, `Executor<TInput, TOutput>`, `WorkflowEvent` |
 | [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/Program.cs) | `AgentWorkflowBuilder`, `TurnToken`, `AgentResponseUpdateEvent` |
+| [03.Hosting](../src/03-Advanced/03.Hosting/Program.cs) | `AddChatClientAgent`, `AgentSessionStore`, `AgentSessionStoreKey` |
 
 ## Other files
 

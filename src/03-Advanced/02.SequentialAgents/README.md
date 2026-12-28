@@ -38,6 +38,6 @@ Add a third agent that translates the slogan into your own language.
 
 ## Next
 
-This is the last lesson for now. See what comes next in the [learning path](../../../docs/learning-path.md).
+Next lesson: [Advanced, 03. Hosting](../../03-Advanced/03.Hosting/README.md)
 
 To read more: [Sequential orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential)

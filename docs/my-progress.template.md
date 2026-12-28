@@ -15,16 +15,23 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] 01-Basics, 03.Conversations
 - [ ] Answer the questions of week 2
 
-## Week 3: data and workflows
+## Week 3: data and memory
 
 - [ ] 02-Intermediate, 01.StructuredOutput
-- [ ] 03-Advanced, 01.FirstWorkflow
+- [ ] 02-Intermediate, 02.Memory
 - [ ] Answer the questions of week 3
 
-## Week 4: several agents and your own project
+## Week 4: longer tasks and workflows
+
+- [ ] 02-Intermediate, 03.AgentHarness
+- [ ] 03-Advanced, 01.FirstWorkflow
+- [ ] Answer the questions of week 4
+
+## Week 5: several agents, a server and your own project
 
 - [ ] 03-Advanced, 02.SequentialAgents
-- [ ] Answer the question of week 4
+- [ ] 03-Advanced, 03.Hosting
+- [ ] Answer the questions of week 5
 - [ ] Build a small project of my own
 
 ## My notes

@@ -36,6 +36,6 @@ Use a text that does not mention the cooking time. What does the model put in `M
 
 ## Next
 
-Next lesson: [Advanced, 01. First workflow](../../03-Advanced/01.FirstWorkflow/README.md)
+Next lesson: [Intermediate, 02. Memory](../../02-Intermediate/02.Memory/README.md)
 
 To read more: [Agents](https://learn.microsoft.com/en-us/agent-framework/concepts/agents/)

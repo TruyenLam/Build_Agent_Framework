@@ -1,5 +1,8 @@
 using System.Diagnostics;
+using System.Net;
+using System.Net.Http.Json;
 using System.Reflection;
+using System.Text.Json.Nodes;
 
 namespace Lessons.Tests;
 
@@ -49,6 +52,110 @@ public class LessonTests
 
         Assert.Contains("Pancakes", output);
         Assert.Contains("flour, milk, eggs", output);
+    }
+
+    [Fact]
+    public async Task Memory_uses_a_saved_fact_in_a_new_conversation()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/02.Memory",
+            script: [new ToolCall("Remember", """{"fact":"The user is a vegetarian."}"""), null, null]);
+
+        Assert.Contains("[memory] The user is a vegetarian.", output);
+        JsonNode[] requests = [.. server.Requests];
+        Assert.Equal(3, requests.Length);
+        Assert.Contains("You know nothing about the user yet.", requests[0].ToJsonString());
+
+        // The new conversation has the fact, but not the history.
+        string last = requests[2].ToJsonString();
+        Assert.Contains("- The user is a vegetarian.", requests[2]["messages"]![0]!["content"]!.ToString());
+        Assert.DoesNotContain("I am a vegetarian", last);
+    }
+
+    [Fact]
+    public async Task AgentHarness_plans_first_and_works_after_approval()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/03.AgentHarness",
+            input: Environment.NewLine,
+            script:
+            [
+                new ToolCall("todos_add", """{"todos":[{"title":"Choose a menu"}]}"""),
+                null,
+                new ToolCall("todos_complete", """{"items":[{"id":1,"reason":"The menu is ready."}]}"""),
+                null,
+            ]);
+
+        Assert.InRange(output.IndexOf("[ ] Choose a menu", StringComparison.Ordinal), 0, output.IndexOf("[x] Choose a menu", StringComparison.Ordinal));
+        Assert.Equal(4, server.Requests.Count);
+
+        // The program changes the mode, and the agent has no tool to do that itself.
+        Assert.Contains("operating in the plan mode", server.Requests.First().ToJsonString());
+        Assert.Contains("operating in the execute mode", server.Requests.Last().ToJsonString());
+        Assert.DoesNotContain("mode_set", server.Requests.First().ToJsonString());
+    }
+
+    [Fact]
+    public async Task AgentHarness_stops_when_the_plan_is_not_accepted()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/03.AgentHarness", input: $"no{Environment.NewLine}", script: [null]);
+
+        Assert.DoesNotContain("--- Execute ---", output);
+        Assert.Single(server.Requests);
+    }
+
+    [Fact]
+    public async Task Hosting_keeps_conversations_apart()
+    {
+        await using FakeModelServer server = await FakeModelServer.StartAsync();
+        using Process process = StartLesson("03-Advanced/03.Hosting", server, "--urls", "http://127.0.0.1:0");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        try
+        {
+            const string Marker = "Now listening on: ";
+            string? line;
+            do
+            {
+                line = await process.StandardOutput.ReadLineAsync(timeout.Token);
+                Assert.True(line is not null, "The server stopped before it was ready.");
+            }
+            while (!line.Contains(Marker));
+
+            using var http = new HttpClient { BaseAddress = new Uri(line[(line.IndexOf(Marker, StringComparison.Ordinal) + Marker.Length)..]) };
+
+            JsonNode first = await SendAsync(new { message = "My name is Alice." });
+            string id = first["conversationId"]!.GetValue<string>();
+            JsonNode second = await SendAsync(new { message = "What is my name?", conversationId = id });
+            await SendAsync(new { message = "What is my name?" });
+
+            Assert.Contains("Fake answer", second["answer"]!.GetValue<string>());
+            bool[] knowsAlice = [.. server.Requests.Select(request => request.ToJsonString().Contains("Alice"))];
+            Assert.Equal([true, true, false], knowsAlice);
+
+            using HttpResponseMessage unknown = await http.PostAsJsonAsync("/chat", new { message = "Hi", conversationId = "unknown" }, timeout.Token);
+            Assert.Equal(HttpStatusCode.NotFound, unknown.StatusCode);
+            using HttpResponseMessage empty = await http.PostAsJsonAsync("/chat", new { message = "" }, timeout.Token);
+            Assert.Equal(HttpStatusCode.BadRequest, empty.StatusCode);
+
+            async Task<JsonNode> SendAsync(object request)
+            {
+                using HttpResponseMessage response = await http.PostAsJsonAsync("/chat", request, timeout.Token);
+                string body = await response.Content.ReadAsStringAsync(timeout.Token);
+                Assert.True(response.IsSuccessStatusCode, body);
+                return JsonNode.Parse(body)!;
+            }
+        }
+        finally
+        {
+            if (!process.HasExited)
+            {
+                process.Kill(entireProcessTree: true);
+                await process.WaitForExitAsync();
+            }
+
+            Directory.Delete(process.StartInfo.WorkingDirectory, recursive: true);
+        }
     }
 
     [Fact]
@@ -114,19 +221,50 @@ public class LessonTests
         Assert.All(lessons, lesson => Assert.Contains(lesson, text));
     }
 
-    private static async Task<(string Output, FakeModelServer Server)> RunAsync(string lesson)
+    private static async Task<(string Output, FakeModelServer Server)> RunAsync(
+        string lesson, string input = "", params ToolCall?[] script)
     {
-        await using FakeModelServer server = await FakeModelServer.StartAsync();
-
-        string name = Path.GetFileName(lesson);
-        string dll = Path.Combine(
-            Metadata("RepositoryRoot").Replace('\\', Path.DirectorySeparatorChar),
-            "src", lesson, "bin", Metadata("Configuration"), "net10.0", $"{name}.dll");
-
-        var start = new ProcessStartInfo("dotnet", [dll])
+        await using FakeModelServer server = await FakeModelServer.StartAsync(script);
+        using Process process = StartLesson(lesson, server);
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        try
         {
+            Task<string> output = process.StandardOutput.ReadToEndAsync(timeout.Token);
+            Task<string> errors = process.StandardError.ReadToEndAsync(timeout.Token);
+            await process.StandardInput.WriteAsync(input);
+            process.StandardInput.Close();
+            await process.WaitForExitAsync(timeout.Token);
+            Assert.True(process.ExitCode == 0, $"{lesson} exited with code {process.ExitCode}.\n{await output}\n{await errors}");
+            return (await output, server);
+        }
+        finally
+        {
+            if (!process.HasExited)
+            {
+                process.Kill(entireProcessTree: true);
+                await process.WaitForExitAsync();
+            }
+
+            Directory.Delete(process.StartInfo.WorkingDirectory, recursive: true);
+        }
+    }
+
+    private static Process StartLesson(string lesson, FakeModelServer server, params string[] arguments)
+    {
+        string build = Path.Combine(
+            Metadata("RepositoryRoot").Replace('\\', Path.DirectorySeparatorChar),
+            "src", lesson, "bin", Metadata("Configuration"), "net10.0");
+
+        // Run a copy, so that a test never reads or changes files that the learner's own runs have saved.
+        string copy = Directory.CreateTempSubdirectory("lesson-").FullName;
+        CopyDirectory(build, copy);
+
+        var start = new ProcessStartInfo("dotnet", [Path.Combine(copy, $"{Path.GetFileName(lesson)}.dll"), .. arguments])
+        {
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            WorkingDirectory = copy,
             Environment =
             {
                 ["AI_ENDPOINT"] = server.Endpoint,
@@ -135,22 +273,19 @@ public class LessonTests
             },
         };
 
-        using Process process = Process.Start(start)!;
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-        try
+        return Process.Start(start)!;
+    }
+
+    private static void CopyDirectory(string from, string to)
+    {
+        foreach (string file in Directory.GetFiles(from).Where(file => Path.GetFileName(file) != "memory.json"))
         {
-            Task<string> output = process.StandardOutput.ReadToEndAsync(timeout.Token);
-            Task<string> errors = process.StandardError.ReadToEndAsync(timeout.Token);
-            await process.WaitForExitAsync(timeout.Token);
-            Assert.True(process.ExitCode == 0, $"{name} exited with code {process.ExitCode}.\n{await output}\n{await errors}");
-            return (await output, server);
+            File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
         }
-        finally
+
+        foreach (string directory in Directory.GetDirectories(from))
         {
-            if (!process.HasExited)
-            {
-                process.Kill(entireProcessTree: true);
-            }
+            CopyDirectory(directory, Directory.CreateDirectory(Path.Combine(to, Path.GetFileName(directory))).FullName);
         }
     }
 

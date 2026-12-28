@@ -43,6 +43,8 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | Lesson | What you learn |
 |---|---|
 | [01. Structured output](src/02-Intermediate/01.StructuredOutput/README.md) | Get data back instead of text |
+| [02. Memory](src/02-Intermediate/02.Memory/README.md) | Remember facts in every conversation |
+| [03. Agent harness](src/02-Intermediate/03.AgentHarness/README.md) | Let an agent plan a bigger task and carry it out |
 
 ## Advanced: workflows and several agents
 
@@ -50,6 +52,7 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 |---|---|
 | [01. First workflow](src/03-Advanced/01.FirstWorkflow/README.md) | Connect steps in a fixed order |
 | [02. Sequential agents](src/03-Advanced/02.SequentialAgents/README.md) | Make two agents work together |
+| [03. Hosting](src/03-Advanced/03.Hosting/README.md) | Put an agent behind a web address |
 
 To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 

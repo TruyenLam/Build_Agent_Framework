@@ -23,15 +23,18 @@ Last updated: 2026-12-28
 | 01-Basics | 02.Tools | Yes | Yes | Not yet |
 | 01-Basics | 03.Conversations | Yes | Yes | Not yet |
 | 02-Intermediate | 01.StructuredOutput | Yes | Yes | Not yet |
+| 02-Intermediate | 02.Memory | Yes | Yes | Not yet |
+| 02-Intermediate | 03.AgentHarness | Yes | Yes | Not yet |
 | 03-Advanced | 01.FirstWorkflow | Yes | Yes | Uses no model |
 | 03-Advanced | 02.SequentialAgents | Yes | Yes | Not yet |
+| 03-Advanced | 03.Hosting | Yes | Yes | Not yet |
 
 ## Next steps
 
 1. Run the other lessons with the default model on OpenRouter. The solution opens and runs in Visual Studio 2026.
 2. Choose a license. MIT is suggested.
-3. Write the next Intermediate lessons: long-term memory, then answers from your own documents (RAG).
-4. Continue with the planned lessons in the [learning path](docs/learning-path.md).
+3. Write the next Intermediate lessons: answers from your own documents (RAG), middleware, Agent Skills, security and background agents.
+4. Write the next Advanced lessons: more orchestrations, human approval and checkpoints. The [learning path](docs/learning-path.md) lists them all.
 5. Build the capstone, a support assistant, in `src/04-Capstone`.
 
 ## Decisions
@@ -54,6 +57,10 @@ Last updated: 2026-12-28
 - Give each tool a name, as in `AIFunctionFactory.Create(GetWeather, name: nameof(GetWeather))`. Without it, a method inside `Program.cs` reaches the model with a generated name such as `_Main_g_GetWeather_0_0`.
 - `.editorconfig` hides the CodeRush notice CRR0029, which asks for `ConfigureAwait(false)`. Console programs do not need it.
 - All package versions are in `Directory.Packages.props`.
+- `Microsoft.Agents.AI.Hosting` exists only as a preview. It asks for `System.Text.Json` 11.0.0, which has a known security problem, so `03.Hosting` uses 11.0.1.
+- Some types are experimental and give the error `MAAI001`. Avoid them if you can. If a lesson needs one, turn the error off in the project file of that lesson only, and say so on its page. `03.Hosting` does this for the session store.
+- In the harness, the default plan mode asks the agent to write a memory file. `03.AgentHarness` has its own mode texts, because file memory is off there.
+- Tests run a copy of each lesson, so they never change the files of a learner. A test can give the fake model a script of tool calls.
 - OpenRouter can send a request to different companies. Not all of them support structured output.
 
 ## How to add a lesson

@@ -9,26 +9,33 @@ namespace Lessons.Tests;
 
 /// <summary>
 /// A local stand-in for an OpenAI-compatible chat API. It gives fixed answers,
-/// so the tests need no API key and no real model.
+/// so the tests need no API key and no real model. A test can also give a script: one item
+/// for each request, which is a tool to call, or null to answer with text.
 /// </summary>
 internal sealed class FakeModelServer : IAsyncDisposable
 {
     private readonly WebApplication _app;
 
-    private FakeModelServer(WebApplication app) => _app = app;
+    private readonly ConcurrentQueue<ToolCall?> _script;
+
+    private FakeModelServer(WebApplication app, IEnumerable<ToolCall?> script)
+    {
+        _app = app;
+        _script = new ConcurrentQueue<ToolCall?>(script);
+    }
 
     public ConcurrentQueue<JsonNode> Requests { get; } = new();
 
     public string Endpoint => $"{_app.Urls.First()}/v1";
 
-    public static async Task<FakeModelServer> StartAsync()
+    public static async Task<FakeModelServer> StartAsync(params ToolCall?[] script)
     {
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
         WebApplication app = builder.Build();
         app.Urls.Add("http://127.0.0.1:0");
 
-        var server = new FakeModelServer(app);
+        var server = new FakeModelServer(app, script);
         app.MapPost("/v1/chat/completions", server.CompleteAsync);
         await app.StartAsync();
         return server;
@@ -41,7 +48,9 @@ internal sealed class FakeModelServer : IAsyncDisposable
         JsonNode request = (await JsonNode.ParseAsync(http.Request.Body))!;
         Requests.Enqueue(request);
 
-        JsonObject message = CreateAnswer(request);
+        JsonObject message = _script.TryDequeue(out ToolCall? step)
+            ? step is null ? CreateText(request) : CreateToolCall(step)
+            : CreateAnswer(request);
         string finishReason = message.ContainsKey("tool_calls") ? "tool_calls" : "stop";
         bool stream = request["stream"]?.GetValue<bool>() ?? false;
 
@@ -65,34 +74,36 @@ internal sealed class FakeModelServer : IAsyncDisposable
 
     private static JsonObject CreateAnswer(JsonNode request)
     {
-        JsonArray messages = request["messages"]!.AsArray();
-        JsonNode last = messages[^1]!;
-        string lastRole = last["role"]!.GetValue<string>();
+        string lastRole = request["messages"]!.AsArray()[^1]!["role"]!.GetValue<string>();
 
         // Ask for the first tool once, then answer with whatever the tool returned.
-        if (request["tools"] is JsonArray { Count: > 0 } tools && lastRole != "tool")
+        return request["tools"] is JsonArray { Count: > 0 } tools && lastRole != "tool"
+            ? CreateToolCall(new ToolCall(
+                tools[0]!["function"]!["name"]!.GetValue<string>(), """{"location":"Amsterdam"}"""))
+            : CreateText(request);
+    }
+
+    private static JsonObject CreateToolCall(ToolCall call) => new()
+    {
+        ["role"] = "assistant",
+        ["content"] = null,
+        ["tool_calls"] = new JsonArray(new JsonObject
         {
-            return new JsonObject
-            {
-                ["role"] = "assistant",
-                ["content"] = null,
-                ["tool_calls"] = new JsonArray(new JsonObject
-                {
-                    ["index"] = 0,
-                    ["id"] = "call-1",
-                    ["type"] = "function",
-                    ["function"] = new JsonObject
-                    {
-                        ["name"] = tools[0]!["function"]!["name"]!.GetValue<string>(),
-                        ["arguments"] = """{"location":"Amsterdam"}""",
-                    },
-                }),
-            };
-        }
+            ["index"] = 0,
+            ["id"] = $"call-{Guid.NewGuid():N}",
+            ["type"] = "function",
+            ["function"] = new JsonObject { ["name"] = call.Name, ["arguments"] = call.Arguments },
+        }),
+    };
+
+    private static JsonObject CreateText(JsonNode request)
+    {
+        JsonArray messages = request["messages"]!.AsArray();
+        JsonNode last = messages[^1]!;
 
         string text = request["response_format"] is not null
             ? """{"name":"Pancakes","servings":4,"minutes":20,"ingredients":["flour","milk","eggs"]}"""
-            : lastRole == "tool" ? $"Tool said: {ReadText(last)}" : $"Fake answer after {messages.Count} messages.";
+            : last["role"]!.GetValue<string>() == "tool" ? $"Tool said: {ReadText(last)}" : $"Fake answer after {messages.Count} messages.";
 
         return new JsonObject { ["role"] = "assistant", ["content"] = text };
     }
@@ -104,3 +115,6 @@ internal sealed class FakeModelServer : IAsyncDisposable
         _ => string.Empty,
     };
 }
+
+/// <summary>A tool that the fake model asks for, with its arguments as JSON.</summary>
+internal sealed record ToolCall(string Name, string Arguments);

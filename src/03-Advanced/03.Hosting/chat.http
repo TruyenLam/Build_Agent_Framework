@@ -1,0 +1,13 @@
+@address = http://localhost:5080
+
+### 1. Start a conversation. Copy the conversationId from the answer.
+POST {{address}}/chat
+Content-Type: application/json
+
+{ "message": "My name is Alice and I love hiking." }
+
+### 2. Continue it. Paste the conversationId first.
+POST {{address}}/chat
+Content-Type: application/json
+
+{ "message": "What do you remember about me?", "conversationId": "<paste it here>" }

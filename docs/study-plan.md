@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in four weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in five weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -59,31 +59,49 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 </details>
 
-## Week 3: data and workflows
+## Week 3: data and memory
 
 - Do [01.StructuredOutput](../src/02-Intermediate/01.StructuredOutput/README.md)
-- Do [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/README.md)
+- Do [02.Memory](../src/02-Intermediate/02.Memory/README.md)
 - Answer: Does structured output guarantee that the values are correct?
-- Answer: When is a workflow a better choice than an agent?
+- Answer: What is the difference between a session and memory?
 
 <details>
 <summary>Show the answers</summary>
 
 - No. It gives the answer a fixed shape, but the values can still be wrong.
+- A session holds the messages of one conversation. Memory holds facts that the agent can use in every conversation.
+
+</details>
+
+## Week 4: longer tasks and workflows
+
+- Do [03.AgentHarness](../src/02-Intermediate/03.AgentHarness/README.md)
+- Do [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/README.md)
+- Answer: Who switches the agent from plan mode to execute mode in the lesson, and why?
+- Answer: When is a workflow a better choice than an agent?
+
+<details>
+<summary>Show the answers</summary>
+
+- Your program does, after you accept the plan. This way the agent cannot switch by itself.
 - When you know the steps, and their order, in advance.
 
 </details>
 
-## Week 4: several agents and your own project
+## Week 5: several agents, a server and your own project
 
 - Do [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/README.md)
+- Do [03.Hosting](../src/03-Advanced/03.Hosting/README.md)
 - Answer: Why use two agents instead of one with longer instructions?
+- Answer: Why does the client send a conversation ID with each request?
 - Build a small project of your own, with at least one tool and one session
 
 <details>
-<summary>Show the answer</summary>
+<summary>Show the answers</summary>
 
 - Each agent has one clear job, so it is easier to understand, test and change. The price is an extra call to the model.
+- Each request stands alone. The ID tells the server which conversation to load.
 
 </details>
 

@@ -1,10 +1,12 @@
 # Project memory
 
-This file records what was decided, what is done and what comes next, so that a person or an AI assistant can continue where the last session stopped. Read it first, and update it at the end of each session.
+**This file is for the people who build the course.** If you are here to learn, you do not need it. Go to the [study plan](docs/study-plan.md).
+
+It records what was decided, what is done and what comes next, so that a person or an AI assistant can continue where the last session stopped. Read it first, and update it at the end of each session.
 
 This repository is public. Never write API keys or personal details here.
 
-To follow your own progress as a learner, use the [study plan](docs/study-plan.md). To find your way around the code, use the [codegraph](docs/codegraph.md).
+To find your way around the code, use the [codegraph](docs/codegraph.md).
 
 ## Goal
 
@@ -44,6 +46,7 @@ Last updated: 2026-12-28
 | OpenRouter with `deepseek/deepseek-v4.1-flash-1214` is the default, and Ollama is the free alternative | One key gives access to many models |
 | The API key comes only from the `AI_API_KEY` environment variable | The repository is public |
 | Visual Studio 2026 comes first in the instructions, and the command line second | It is the main editor for this project |
+| Each learner keeps their progress in `my-progress.md`, which Git ignores | Progress stays private and never conflicts with updates |
 | Tests use a fake model | They are free and need no key |
 
 ## Things to know
@@ -57,5 +60,5 @@ Last updated: 2026-12-28
 1. Create `src/<level>/<number>.<Name>/` with a project file, `Program.cs` and `README.md`. Copy the headings from another lesson.
 2. Add the project to `AgentFrameworkLearning.slnx`.
 3. Add a test in `tests/Lessons.Tests/LessonTests.cs`.
-4. Add the lesson to `README.md`, `docs/learning-path.md`, `docs/study-plan.md`, `docs/codegraph.md` and the status table above. A test fails if you forget one.
+4. Add the lesson to `README.md`, `docs/learning-path.md`, `docs/study-plan.md`, `docs/my-progress.template.md`, `docs/codegraph.md` and the status table above. A test fails if you forget one.
 5. Add new AI terms to `docs/glossary.md`.

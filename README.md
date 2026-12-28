@@ -4,6 +4,13 @@ Learn [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framew
 
 This free, open-source course is for C# developers who are new to AI agents. You do not need any experience with AI. Each lesson is a console project with one new idea. This is a community project and is not affiliated with Microsoft.
 
+## Choose your path
+
+| You want to | Start with |
+|---|---|
+| Learn the framework | The quick start below, then the [study plan](docs/study-plan.md) |
+| Help build the course | [MEMORY.md](MEMORY.md), then the [codegraph](docs/codegraph.md) |
+
 ## Quick start
 
 You need [Visual Studio 2026](https://visualstudio.microsoft.com/) and an API key from [OpenRouter](https://openrouter.ai/), an online service that gives access to many AI models. OpenRouter charges for each request. To use a free model on your own computer instead, see [Ollama](docs/setup.md#use-ollama-for-free).
@@ -44,7 +51,7 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | [01. First workflow](src/03-Advanced/01.FirstWorkflow/README.md) | Connect steps in a fixed order |
 | [02. Sequential agents](src/03-Advanced/02.SequentialAgents/README.md) | Make two agents work together |
 
-To study step by step and tick off what you have done, follow the [study plan](docs/study-plan.md).
+To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 
 More lessons are planned. See the [learning path](docs/learning-path.md). For AI terms you do not know, see the [glossary](docs/glossary.md).
 

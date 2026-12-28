@@ -100,6 +100,7 @@ public class LessonTests
     [InlineData("AgentFrameworkLearning.slnx")]
     [InlineData("docs/learning-path.md")]
     [InlineData("docs/study-plan.md")]
+    [InlineData("docs/my-progress.template.md")]
     [InlineData("docs/codegraph.md")]
     public void Every_lesson_is_listed(string file)
     {

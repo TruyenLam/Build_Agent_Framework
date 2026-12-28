@@ -26,6 +26,7 @@
     <File Path="docs/codegraph.md" />
     <File Path="docs/glossary.md" />
     <File Path="docs/learning-path.md" />
+    <File Path="docs/my-progress.template.md" />
     <File Path="docs/setup.md" />
     <File Path="docs/study-plan.md" />
   </Folder>

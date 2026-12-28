@@ -2,7 +2,23 @@
 
 This plan takes you through the lessons in four weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
-To mark a step as done, change `[ ]` to `[x]` in your own copy of this file and save it. The first empty box shows where to continue.
+## Before you start
+
+Make your own progress file, so that you always know where to continue:
+
+1. Copy [my-progress.template.md](my-progress.template.md) to the main folder of the repository.
+2. Rename the copy to `my-progress.md`.
+3. When you finish a step, change `[ ]` to `[x]` and save the file. The first empty box shows where to continue.
+
+In a terminal, you can make the copy with one command:
+
+```
+cp docs/my-progress.template.md my-progress.md
+```
+
+Git ignores `my-progress.md`, so it stays on your computer and nobody else sees it.
+
+The exercises ask you to change the lesson code. Make a branch for that, so that your changes do not get in the way of updates. In Visual Studio, choose **Git > New Branch** and call it `my-work`.
 
 ## How to study a lesson
 
@@ -14,11 +30,11 @@ To mark a step as done, change `[ ]` to `[x]` in your own copy of this file and 
 
 ## Week 1: models and agents
 
-- [ ] Finish the [setup](setup.md)
-- [ ] Do [01.TalkToAModel](../src/00-Start-Here/01.TalkToAModel/README.md)
-- [ ] Do [01.FirstAgent](../src/01-Basics/01.FirstAgent/README.md)
-- [ ] Answer: Why can the same question give two different answers?
-- [ ] Answer: What does an agent have that a plain model call does not?
+- Finish the [setup](setup.md)
+- Do [01.TalkToAModel](../src/00-Start-Here/01.TalkToAModel/README.md)
+- Do [01.FirstAgent](../src/01-Basics/01.FirstAgent/README.md)
+- Answer: Why can the same question give two different answers?
+- Answer: What does an agent have that a plain model call does not?
 
 <details>
 <summary>Show the answers</summary>
@@ -30,10 +46,10 @@ To mark a step as done, change `[ ]` to `[x]` in your own copy of this file and 
 
 ## Week 2: tools and conversations
 
-- [ ] Do [02.Tools](../src/01-Basics/02.Tools/README.md)
-- [ ] Do [03.Conversations](../src/01-Basics/03.Conversations/README.md)
-- [ ] Answer: Who runs the tool, the model or your program?
-- [ ] Answer: What happens if you ask a second question without the session?
+- Do [02.Tools](../src/01-Basics/02.Tools/README.md)
+- Do [03.Conversations](../src/01-Basics/03.Conversations/README.md)
+- Answer: Who runs the tool, the model or your program?
+- Answer: What happens if you ask a second question without the session?
 
 <details>
 <summary>Show the answers</summary>
@@ -45,10 +61,10 @@ To mark a step as done, change `[ ]` to `[x]` in your own copy of this file and 
 
 ## Week 3: data and workflows
 
-- [ ] Do [01.StructuredOutput](../src/02-Intermediate/01.StructuredOutput/README.md)
-- [ ] Do [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/README.md)
-- [ ] Answer: Does structured output guarantee that the values are correct?
-- [ ] Answer: When is a workflow a better choice than an agent?
+- Do [01.StructuredOutput](../src/02-Intermediate/01.StructuredOutput/README.md)
+- Do [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/README.md)
+- Answer: Does structured output guarantee that the values are correct?
+- Answer: When is a workflow a better choice than an agent?
 
 <details>
 <summary>Show the answers</summary>
@@ -60,9 +76,9 @@ To mark a step as done, change `[ ]` to `[x]` in your own copy of this file and 
 
 ## Week 4: several agents and your own project
 
-- [ ] Do [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/README.md)
-- [ ] Answer: Why use two agents instead of one with longer instructions?
-- [ ] Build a small project of your own, with at least one tool and one session
+- Do [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/README.md)
+- Answer: Why use two agents instead of one with longer instructions?
+- Build a small project of your own, with at least one tool and one session
 
 <details>
 <summary>Show the answer</summary>
@@ -76,6 +92,14 @@ Ideas for your project:
 - A study helper that asks you questions and remembers which ones you got wrong.
 - An assistant that searches a list of products in your own C# code.
 - A pair of agents in which one writes an email and the other checks its tone.
+
+## Get new lessons
+
+1. Commit your changes on the `my-work` branch.
+2. Switch to `main` and choose **Git > Pull**.
+3. Switch back to `my-work` and merge `main` into it.
+
+Then compare your `my-progress.md` with the template and add the new steps.
 
 ## What comes next
 

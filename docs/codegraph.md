@@ -1,0 +1,86 @@
+# Codegraph
+
+This page shows how the parts of the repository fit together. GitHub draws the diagrams for you.
+
+## Projects
+
+An arrow means "uses".
+
+```mermaid
+flowchart LR
+    subgraph L0["00-Start-Here"]
+        S1["01.TalkToAModel"]
+    end
+    subgraph L1["01-Basics"]
+        B1["01.FirstAgent"]
+        B2["02.Tools"]
+        B3["03.Conversations"]
+    end
+    subgraph L2["02-Intermediate"]
+        I1["01.StructuredOutput"]
+    end
+    subgraph L3["03-Advanced"]
+        A1["01.FirstWorkflow"]
+        A2["02.SequentialAgents"]
+    end
+    Shared["Shared: ModelClient"]
+    Packages["NuGet packages:<br/>Microsoft.Agents.AI<br/>Microsoft.Agents.AI.Workflows<br/>Microsoft.Extensions.AI.OpenAI"]
+    Tests["Lessons.Tests"]
+
+    L0 --> Shared
+    L1 --> Shared
+    L2 --> Shared
+    L3 --> Shared
+    Shared --> Packages
+    Tests -. "runs each lesson" .-> L0
+    Tests -.-> L1
+    Tests -.-> L2
+    Tests -.-> L3
+```
+
+No lesson uses another lesson. `01.FirstWorkflow` gets its packages through `Shared` but never calls a model.
+
+## What happens when you run a lesson
+
+```mermaid
+sequenceDiagram
+    participant P as Program.cs
+    participant C as ModelClient
+    participant A as Agent
+    participant M as Model service
+    P->>C: Create()
+    C->>C: Read AI_ENDPOINT, AI_MODEL, AI_API_KEY
+    C-->>P: IChatClient
+    P->>A: AsAIAgent(instructions, tools)
+    P->>A: RunAsync(question)
+    A->>M: Instructions, question, tools
+    opt The model wants a tool
+        M-->>A: Call this tool
+        A->>A: Run your method
+        A->>M: Tool result
+    end
+    M-->>A: Answer
+    A-->>P: Response
+```
+
+## Where to find each idea
+
+| Lesson | Main types and methods |
+|---|---|
+| [01.TalkToAModel](../src/00-Start-Here/01.TalkToAModel/Program.cs) | `IChatClient`, `GetResponseAsync` |
+| [01.FirstAgent](../src/01-Basics/01.FirstAgent/Program.cs) | `AIAgent`, `AsAIAgent`, `RunAsync`, `RunStreamingAsync` |
+| [02.Tools](../src/01-Basics/02.Tools/Program.cs) | `AIFunctionFactory`, `[Description]` |
+| [03.Conversations](../src/01-Basics/03.Conversations/Program.cs) | `AgentSession`, `SerializeSessionAsync`, `DeserializeSessionAsync` |
+| [01.StructuredOutput](../src/02-Intermediate/01.StructuredOutput/Program.cs) | `RunAsync<T>`, `AgentResponse<T>` |
+| [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/Program.cs) | `WorkflowBuilder`, `Executor<TInput, TOutput>`, `WorkflowEvent` |
+| [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/Program.cs) | `AgentWorkflowBuilder`, `TurnToken`, `AgentResponseUpdateEvent` |
+
+## Other files
+
+| File | What it does |
+|---|---|
+| [ModelClient.cs](../src/Shared/ModelClient.cs) | Connects to the model |
+| [LessonTests.cs](../tests/Lessons.Tests/LessonTests.cs) | Runs each lesson and checks its result |
+| [FakeModelServer.cs](../tests/Lessons.Tests/FakeModelServer.cs) | Pretends to be a model service |
+| [Directory.Packages.props](../Directory.Packages.props) | Holds all package versions |
+| [Directory.Build.props](../Directory.Build.props) | Holds the settings that all projects share |

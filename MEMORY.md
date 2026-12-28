@@ -1,0 +1,61 @@
+# Project memory
+
+This file records what was decided, what is done and what comes next, so that a person or an AI assistant can continue where the last session stopped. Read it first, and update it at the end of each session.
+
+This repository is public. Never write API keys or personal details here.
+
+To follow your own progress as a learner, use the [study plan](docs/study-plan.md). To find your way around the code, use the [codegraph](docs/codegraph.md).
+
+## Goal
+
+A free, open-source course that teaches Microsoft Agent Framework with small C# programs, from basic to advanced. The learners can already build C# applications but are new to AI agents.
+
+## Status
+
+Last updated: 2026-12-28
+
+| Level | Lesson | Written | Passes with the fake model | Checked with a real model |
+|---|---|---|---|---|
+| 00-Start-Here | 01.TalkToAModel | Yes | Yes | Not yet |
+| 01-Basics | 01.FirstAgent | Yes | Yes | Not yet |
+| 01-Basics | 02.Tools | Yes | Yes | Not yet |
+| 01-Basics | 03.Conversations | Yes | Yes | Not yet |
+| 02-Intermediate | 01.StructuredOutput | Yes | Yes | Not yet |
+| 03-Advanced | 01.FirstWorkflow | Yes | Yes | Uses no model |
+| 03-Advanced | 02.SequentialAgents | Yes | Yes | Not yet |
+
+## Next steps
+
+1. Run every lesson with the default model on OpenRouter, and open the solution in Visual Studio 2026.
+2. Choose a license. MIT is suggested.
+3. Write the next Intermediate lessons: long-term memory, then answers from your own documents (RAG).
+4. Continue with the planned lessons in the [learning path](docs/learning-path.md).
+5. Build the capstone, a support assistant, in `src/04-Capstone`.
+
+## Decisions
+
+| Decision | Reason |
+|---|---|
+| Lessons, README and code are in English | More people can use the course |
+| One solution, one console project per lesson | Each lesson runs and can be debugged alone |
+| No lesson depends on another, even if a few lines repeat | You can understand a lesson without opening others |
+| `src/Shared` only connects to the model | Learners see all agent code in the lesson |
+| Lesson numbers start again at 01 in each level | New lessons do not renumber other levels |
+| OpenRouter with `deepseek/deepseek-v4.1-flash-1214` is the default, and Ollama is the free alternative | One key gives access to many models |
+| The API key comes only from the `AI_API_KEY` environment variable | The repository is public |
+| Visual Studio 2026 comes first in the instructions, and the command line second | It is the main editor for this project |
+| Tests use a fake model | They are free and need no key |
+
+## Things to know
+
+- Give each tool a name, as in `AIFunctionFactory.Create(GetWeather, name: nameof(GetWeather))`. Without it, a method inside `Program.cs` reaches the model with a generated name such as `_Main_g_GetWeather_0_0`.
+- All package versions are in `Directory.Packages.props`.
+- OpenRouter can send a request to different companies. Not all of them support structured output.
+
+## How to add a lesson
+
+1. Create `src/<level>/<number>.<Name>/` with a project file, `Program.cs` and `README.md`. Copy the headings from another lesson.
+2. Add the project to `AgentFrameworkLearning.slnx`.
+3. Add a test in `tests/Lessons.Tests/LessonTests.cs`.
+4. Add the lesson to `README.md`, `docs/learning-path.md`, `docs/study-plan.md`, `docs/codegraph.md` and the status table above. A test fails if you forget one.
+5. Add new AI terms to `docs/glossary.md`.

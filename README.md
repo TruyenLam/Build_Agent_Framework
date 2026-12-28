@@ -44,6 +44,8 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | [01. First workflow](src/03-Advanced/01.FirstWorkflow/README.md) | Connect steps in a fixed order |
 | [02. Sequential agents](src/03-Advanced/02.SequentialAgents/README.md) | Make two agents work together |
 
+To study step by step and tick off what you have done, follow the [study plan](docs/study-plan.md).
+
 More lessons are planned. See the [learning path](docs/learning-path.md). For AI terms you do not know, see the [glossary](docs/glossary.md).
 
 ## How the repository is organised
@@ -51,6 +53,7 @@ More lessons are planned. See the [learning path](docs/learning-path.md). For AI
 - `src/` holds the lessons, grouped by level. No lesson depends on another.
 - `src/Shared/` only connects the lessons to a model. All other code stays in the lesson, where you can see it.
 - `tests/` runs every lesson against a fake model, so Test Explorer and `dotnet test` need no API key.
-- `docs/` holds the setup guide, the learning path and the glossary.
+- `docs/` holds the setup guide, the study plan, the learning path, the glossary and the [codegraph](docs/codegraph.md), a map of the code.
+- [MEMORY.md](MEMORY.md) records the decisions, the status and the next steps for the people who build this course.
 
 Every lesson page uses the same headings: Goal, New words, Run it, How it works, Try it yourself, Next.

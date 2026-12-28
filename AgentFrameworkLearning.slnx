@@ -20,10 +20,14 @@
   <Folder Name="/Solution Items/">
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="AGENTS.md" />
+    <File Path="MEMORY.md" />
     <File Path="README.md" />
+    <File Path="docs/codegraph.md" />
     <File Path="docs/glossary.md" />
     <File Path="docs/learning-path.md" />
     <File Path="docs/setup.md" />
+    <File Path="docs/study-plan.md" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Lessons.Tests/Lessons.Tests.csproj" />

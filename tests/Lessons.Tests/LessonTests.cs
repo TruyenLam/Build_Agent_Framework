@@ -94,6 +94,25 @@ public class LessonTests
         }
     }
 
+    [Theory]
+    [InlineData("README.md")]
+    [InlineData("MEMORY.md")]
+    [InlineData("AgentFrameworkLearning.slnx")]
+    [InlineData("docs/learning-path.md")]
+    [InlineData("docs/study-plan.md")]
+    [InlineData("docs/codegraph.md")]
+    public void Every_lesson_is_listed(string file)
+    {
+        string root = Metadata("RepositoryRoot").Replace('\\', Path.DirectorySeparatorChar);
+        string text = File.ReadAllText(Path.Combine(root, file));
+
+        IEnumerable<string> lessons = Directory.GetDirectories(Path.Combine(root, "src"), "0*")
+            .SelectMany(level => Directory.GetDirectories(level))
+            .Select(lesson => Path.GetFileName(lesson));
+
+        Assert.All(lessons, lesson => Assert.Contains(lesson, text));
+    }
+
     private static async Task<(string Output, FakeModelServer Server)> RunAsync(string lesson)
     {
         await using FakeModelServer server = await FakeModelServer.StartAsync();

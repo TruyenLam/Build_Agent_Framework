@@ -42,8 +42,7 @@ Last updated: 2026-12-28
 
 ## Next steps
 
-1. Choose a license. MIT is suggested.
-2. Improve the lessons with what learners find difficult.
+1. Improve the lessons with what learners find difficult.
 
 ## Decisions
 
@@ -58,6 +57,7 @@ Last updated: 2026-12-28
 | The API key comes only from the `AI_API_KEY` environment variable | The repository is public |
 | Visual Studio 2026 comes first in the instructions, and the command line second | It is the main editor for this project |
 | Each learner keeps their progress in `my-progress.md`, which Git ignores | Progress stays private and never conflicts with updates |
+| The license is MIT | Anyone may use, change and share the course if they keep the copyright notice |
 | Tests use a fake model | They are free and need no key |
 | Run each new or changed lesson once with the default model before it is done | Real answers show problems that the fake model hides |
 

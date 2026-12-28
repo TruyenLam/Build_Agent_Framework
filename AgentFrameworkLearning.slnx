@@ -38,6 +38,7 @@
     <File Path="Directory.Packages.props" />
     <File Path=".editorconfig" />
     <File Path="AGENTS.md" />
+    <File Path="LICENSE" />
     <File Path="MEMORY.md" />
     <File Path="README.md" />
     <File Path="docs/codegraph.md" />

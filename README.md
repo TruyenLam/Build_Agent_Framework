@@ -83,3 +83,7 @@ For AI terms you do not know, see the [glossary](docs/glossary.md).
 - [MEMORY.md](MEMORY.md) records the decisions, the status and the next steps for the people who build this course.
 
 Every lesson page uses the same headings: Goal, New words, Run it, How it works, Try it yourself, Next.
+
+## License
+
+This course is free to use, change and share under the [MIT License](LICENSE). Keep the copyright notice when you share it.

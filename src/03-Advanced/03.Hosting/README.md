@@ -53,6 +53,8 @@ The hosting package is a preview, and the session store is experimental, so thei
 
 Add a second agent with other instructions, and give it its own endpoint. Add its name to the session key with `WithPartition`, so that the two agents never share a conversation.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/03.Hosting/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 04. Concurrent agents](../../03-Advanced/04.ConcurrentAgents/README.md)

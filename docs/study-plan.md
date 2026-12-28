@@ -25,7 +25,7 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 1. Read the Goal and New words on the lesson page.
 2. Run the lesson before you read the code.
 3. Read `Program.cs`. Then set a breakpoint and press **F5** to follow it step by step.
-4. Do "Try it yourself". This is where you learn the most.
+4. Do "Try it yourself". This is where you learn the most. If you are stuck, use the hint in the [sample answers](../answers/README.md), and compare your own answer afterwards.
 5. Answer the questions below without looking at the lesson.
 
 ## Week 1: models and agents

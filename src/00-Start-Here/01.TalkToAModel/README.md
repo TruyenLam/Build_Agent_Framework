@@ -38,6 +38,8 @@ Three things to remember about language models:
 
 Run the program three times and compare the answers. Then ask a question about something you know very well. Is the answer correct?
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/00-Start-Here/01.TalkToAModel/README.md).
+
 ## Next
 
 Next lesson: [Basics, 01. First agent](../../01-Basics/01.FirstAgent/README.md)

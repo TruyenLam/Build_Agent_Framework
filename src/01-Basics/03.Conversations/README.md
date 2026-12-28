@@ -36,6 +36,8 @@ The history grows with every message, so long conversations become slower and co
 
 Make a loop that reads questions with `Console.ReadLine()` until you type `exit`. You now have your own chat program.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/01-Basics/03.Conversations/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 01. Structured output](../../02-Intermediate/01.StructuredOutput/README.md)

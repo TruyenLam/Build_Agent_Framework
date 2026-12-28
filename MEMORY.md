@@ -40,6 +40,8 @@ Last updated: 2026-12-28
 | 03-Advanced | 08.Checkpoints | Yes | Yes | Uses no model |
 | 04-Capstone | 01.SupportAssistant | Yes | Yes | Yes, on 2026-12-28 |
 
+Every lesson also has a sample answer in [answers/](answers/README.md). All of them pass with the fake model. Those that use a model were also run once with the default model on 2026-12-28.
+
 ## Next steps
 
 1. Improve the lessons with what learners find difficult.
@@ -58,6 +60,7 @@ Last updated: 2026-12-28
 | Visual Studio 2026 comes first in the instructions, and the command line second | It is the main editor for this project |
 | Each learner keeps their progress in `my-progress.md`, which Git ignores | Progress stays private and never conflicts with updates |
 | The license is MIT | Anyone may use, change and share the course if they keep the copyright notice |
+| The sample answers are in `answers/`, with their own solution file `answers/Answers.slnx` | Learners do not see an answer by accident, and a lesson that a learner has changed cannot break an answer |
 | Tests use a fake model | They are free and need no key |
 | Run each new or changed lesson once with the default model before it is done | Real answers show problems that the fake model hides |
 
@@ -80,4 +83,5 @@ Last updated: 2026-12-28
 2. Add the project to `AgentFrameworkLearning.slnx`.
 3. Add a test in `tests/Lessons.Tests/LessonTests.cs`.
 4. Add the lesson to `README.md`, `docs/learning-path.md`, `docs/study-plan.md`, `docs/my-progress.template.md`, `docs/codegraph.md` and the status table above. A test fails if you forget one.
-5. Add new AI terms to `docs/glossary.md`.
+5. Add a sample answer in `answers/<level>/<number>.<Name>/`, with a hint and a hidden answer on its page. If it has code, add the project to `answers/Answers.slnx` and a test to `answers/Answers.Tests/AnswerTests.cs`. List it in `answers/README.md`, and link to it from the lesson.
+6. Add new AI terms to `docs/glossary.md`.

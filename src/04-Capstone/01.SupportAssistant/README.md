@@ -61,6 +61,8 @@ Start with the first one. Each next one is harder:
 3. Save the refunds in a file, so that nobody can get the same refund twice after a restart.
 4. Put the assistant behind a web address, as in [Hosting](../../03-Advanced/03.Hosting/README.md).
 
+Try it first. If you are stuck, there are [hints and sample answers](../../../answers/04-Capstone/01.SupportAssistant/README.md).
+
 ## Next
 
 You have finished the course. Build something of your own. The [study plan](../../../docs/study-plan.md) has some ideas.

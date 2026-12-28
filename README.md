@@ -78,6 +78,7 @@ For AI terms you do not know, see the [glossary](docs/glossary.md).
 
 - `src/` holds the lessons, grouped by level. No lesson depends on another.
 - `src/Shared/` only connects the lessons to a model. All other code stays in the lesson, where you can see it.
+- `answers/` holds [hints and sample answers](answers/README.md) for the exercises. Try each exercise first.
 - `tests/` runs every lesson against a fake model, so Test Explorer and `dotnet test` need no API key.
 - `docs/` holds the setup guide, the study plan, the learning path, the glossary and the [codegraph](docs/codegraph.md), a map of the code.
 - [MEMORY.md](MEMORY.md) records the decisions, the status and the next steps for the people who build this course.

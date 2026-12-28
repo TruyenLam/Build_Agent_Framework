@@ -45,6 +45,8 @@ Checkpoints contain the data of your workflow, so store them safely. Load only c
 
 Make the `Pay` step fail instead of `Ship`. Which steps does the second run repeat?
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/08.Checkpoints/README.md).
+
 ## Next
 
 Next lesson: [Capstone, 01. Support assistant](../../04-Capstone/01.SupportAssistant/README.md)

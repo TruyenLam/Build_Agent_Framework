@@ -48,6 +48,8 @@ Approval also helps against prompt injection. A model cannot reliably tell your 
 
 Add a tool that lists the contacts, without approval. Ask the agent to email a contact by name, and see which call needs your permission.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/07.ToolApproval/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 08. Background agents](../../02-Intermediate/08.BackgroundAgents/README.md)

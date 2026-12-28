@@ -39,6 +39,8 @@ Background agents are experimental, so their code may change. The project file t
 
 Add a third expert that knows the public transport of a city.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/08.BackgroundAgents/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 01. First workflow](../../03-Advanced/01.FirstWorkflow/README.md)

@@ -34,6 +34,8 @@ Read [Program.cs](Program.cs) next to this page.
 
 Change the instructions so that the agent answers like a pirate.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/01-Basics/01.FirstAgent/README.md).
+
 ## Next
 
 Next lesson: [Basics, 02. Tools](../../01-Basics/02.Tools/README.md)

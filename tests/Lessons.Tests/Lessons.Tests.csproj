@@ -17,5 +17,6 @@
   <ItemGroup>
     <AssemblyMetadata Include="RepositoryRoot" Value="$(MSBuildThisFileDirectory)..\.." />
     <AssemblyMetadata Include="Configuration" Value="$(Configuration)" />
+    <AssemblyMetadata Include="LessonFolder" Value="src" />
   </ItemGroup>
 </Project>

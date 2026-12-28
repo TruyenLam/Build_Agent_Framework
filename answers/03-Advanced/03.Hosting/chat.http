@@ -1,0 +1,19 @@
+@address = http://localhost:5080
+
+### 1. Talk to the assistant. Copy the conversationId from the answer.
+POST {{address}}/chat
+Content-Type: application/json
+
+{ "message": "My name is Alice and I love hiking." }
+
+### 2. Talk to the travel guide. This is a new conversation.
+POST {{address}}/travel
+Content-Type: application/json
+
+{ "message": "I have one day in Lisbon." }
+
+### 3. Use the ID of the assistant with the travel guide. The answer is 404, because the agents never share a conversation.
+POST {{address}}/travel
+Content-Type: application/json
+
+{ "message": "What is my name?", "conversationId": "<paste it here>" }

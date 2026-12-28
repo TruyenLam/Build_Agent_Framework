@@ -42,6 +42,8 @@ Use this when the parts do not need each other. Use sequential agents when one n
 
 Add an agent that looks at the idea as a competitor would. Does the program become much slower?
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/04.ConcurrentAgents/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 05. Handoff](../../03-Advanced/05.Handoff/README.md)

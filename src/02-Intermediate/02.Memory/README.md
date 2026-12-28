@@ -43,6 +43,8 @@ To start again, delete `memory.json`. The program prints where it is.
 
 Add a second tool, `Forget`, that removes a fact. Then tell the agent that you eat meat again.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/02.Memory/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 03. Agent harness](../../02-Intermediate/03.AgentHarness/README.md)

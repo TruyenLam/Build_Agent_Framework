@@ -46,6 +46,8 @@ The person can answer in the console here. In a real program, the question could
 
 Let the workflow stop without publishing when the person types `cancel`.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/07.HumanApproval/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 08. Checkpoints](../../03-Advanced/08.Checkpoints/README.md)

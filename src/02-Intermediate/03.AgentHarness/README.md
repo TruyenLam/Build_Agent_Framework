@@ -44,6 +44,8 @@ A harness sends long instructions and often calls the model several times for on
 
 Plan something of your own, such as a weekend trip. Then let the person type a change to the plan, and send it to the agent before you switch to execute mode.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/03.AgentHarness/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 04. Answers from your own documents (RAG)](../../02-Intermediate/04.Rag/README.md)

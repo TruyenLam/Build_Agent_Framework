@@ -34,6 +34,8 @@ The values can still be wrong, so check them before you rely on them.
 
 Use a text that does not mention the cooking time. What does the model put in `Minutes`?
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/01.StructuredOutput/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 02. Memory](../../02-Intermediate/02.Memory/README.md)

@@ -36,6 +36,8 @@ Each agent asks the model separately, so two agents take longer than one and cos
 
 Add a third agent that translates the slogan into your own language.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/02.SequentialAgents/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 03. Hosting](../../03-Advanced/03.Hosting/README.md)

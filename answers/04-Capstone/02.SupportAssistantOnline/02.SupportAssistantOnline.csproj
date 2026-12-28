@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- The session store is experimental: its API may still change. This line says that we know. -->
+    <NoWarn>$(NoWarn);MAAI001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- These parts are the same as in the console program. -->
+    <Compile Include="..\01.SupportAssistant\OrderTools.cs" Link="OrderTools.cs" />
+    <Compile Include="..\01.SupportAssistant\RefundFile.cs" Link="RefundFile.cs" />
+    <Compile Include="..\01.SupportAssistant\DocumentSearch.cs" Link="DocumentSearch.cs" />
+    <Compile Include="..\01.SupportAssistant\CustomerMemory.cs" Link="CustomerMemory.cs" />
+    <None Include="..\01.SupportAssistant\documents\**" LinkBase="documents" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI.Hosting" />
+    <PackageReference Include="System.Text.Json" />
+    <ProjectReference Include="..\..\..\src\Shared\Shared.csproj" />
+  </ItemGroup>
+</Project>

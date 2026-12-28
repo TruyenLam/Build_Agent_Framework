@@ -41,6 +41,8 @@ By default, the agent needs approval to open a skill. This lesson turns that off
 
 Write a second skill, for example for a meeting invitation. Ask for an invitation and check which skill the agent opens.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/06.AgentSkills/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 07. Tool approval](../../02-Intermediate/07.ToolApproval/README.md)

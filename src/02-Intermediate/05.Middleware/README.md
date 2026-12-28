@@ -42,6 +42,8 @@ The pattern for email addresses is simple and misses some of them. It is an exam
 
 Add middleware that measures how long each question takes and prints the time.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/05.Middleware/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 06. Agent Skills](../../02-Intermediate/06.AgentSkills/README.md)

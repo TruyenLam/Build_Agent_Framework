@@ -38,6 +38,8 @@ The model chooses the values it passes to your method. Check them before you use
 
 Add a second tool that returns the current time. Then ask the agent what time it is.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/01-Basics/02.Tools/README.md).
+
 ## Next
 
 Next lesson: [Basics, 03. Conversations](../../01-Basics/03.Conversations/README.md)

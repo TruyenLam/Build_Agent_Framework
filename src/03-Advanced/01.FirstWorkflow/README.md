@@ -42,6 +42,8 @@ Use a workflow when you know the steps in advance. Use an agent when you do not.
 
 Add a third step that puts three exclamation marks after the text.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/01.FirstWorkflow/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 02. Sequential agents](../../03-Advanced/02.SequentialAgents/README.md)

@@ -38,6 +38,8 @@ A model makes the choice, so it can choose wrong. Clear descriptions that do not
 
 Add a colleague who knows about parking. Then ask something that nobody can answer, and see what happens.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/03-Advanced/05.Handoff/README.md).
+
 ## Next
 
 Next lesson: [Advanced, 06. Group chat](../../03-Advanced/06.GroupChat/README.md)

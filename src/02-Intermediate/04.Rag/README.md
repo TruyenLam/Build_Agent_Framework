@@ -42,6 +42,8 @@ The model reads everything the search finds. Search only in documents that the u
 
 Add a document about opening hours and ask when the shop is open. Then ask how to "send back" a product, and look at what the search finds.
 
+Try it first. If you are stuck, there is a [hint and the sample answer](../../../answers/02-Intermediate/04.Rag/README.md).
+
 ## Next
 
 Next lesson: [Intermediate, 05. Middleware](../../02-Intermediate/05.Middleware/README.md)

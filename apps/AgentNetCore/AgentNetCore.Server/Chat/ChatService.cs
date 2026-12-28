@@ -9,7 +9,7 @@ using Microsoft.Extensions.AI;
 namespace AgentNetCore.Chat;
 
 /// <summary>Runs the assistant, tells the user interface about each step, and saves the conversation at the end.</summary>
-internal sealed class ChatService(AssistantFactory assistants, ConversationStore store, ShopTools shop, IChatClient model, ILogger<ChatService> logger)
+internal sealed class ChatService(AssistantFactory assistants, ConversationStore store, ErpTools erp, IChatClient model, ILogger<ChatService> logger)
 {
     // The conversations that are being answered right now. Two answers at once would overwrite each other.
     private readonly ConcurrentDictionary<string, bool> _busy = new();
@@ -180,14 +180,18 @@ internal sealed class ChatService(AssistantFactory assistants, ConversationStore
             : request.CreateResponse(false, "The user said no. Do not try again.");
     }
 
-    private ChatPart CreatePart(FunctionCallContent call, string? approval) => new()
+    private ChatPart CreatePart(FunctionCallContent call, string? approval)
     {
-        ToolCallId = call.CallId,
-        ToolName = call.Name,
-        Arguments = call.Arguments?.ToDictionary(item => item.Key, item => item.Value?.ToString()),
-        Approval = approval,
-        Details = approval is null ? null : shop.FindOrders(call.Arguments?["orderNumber"]?.ToString() ?? ""),
-    };
+        string Argument(string name) => call.Arguments?.TryGetValue(name, out object? value) == true ? value?.ToString() ?? "" : "";
+        return new ChatPart
+        {
+            ToolCallId = call.CallId,
+            ToolName = call.Name,
+            Arguments = call.Arguments?.ToDictionary(item => item.Key, item => item.Value?.ToString()),
+            Approval = approval,
+            Details = approval is null ? null : erp.DescribeIssue(Argument("orderNumber"), Argument("material")),
+        };
+    }
 
     private async Task<string> CreateTitleAsync(string message, CancellationToken cancellationToken)
     {

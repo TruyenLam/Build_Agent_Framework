@@ -10,15 +10,15 @@ namespace AgentCompany.Office;
 internal sealed record OfficeEvent(string Type, string? Text = null, OfficeTask? Task = null, OfficeMessage? Message = null, Proposal? Proposal = null);
 
 /// <summary>The work on one question of the user. It creates the agents, and carries every message between them.</summary>
-internal sealed class OfficeRun(IChatClient model, CompanyDatabase database, Proposals proposals, OfficeLog log, OfficeTask task, ChannelWriter<OfficeEvent> events, ILogger logger)
+internal sealed class OfficeRun(IChatClient model, CompanyDatabase database, Factory factory, Proposals proposals, OfficeLog log, OfficeTask task, ChannelWriter<OfficeEvent> events, ILogger logger)
 {
     // Every message costs money, so the number of messages has a limit. The code counts, because a model can forget to stop.
-    private const int MaximumMessages = 16;
+    private const int MaximumMessages = 20;
 
     // The coordinator asks Production, Production asks Purchasing, Purchasing asks Accounting: that is the longest chain.
     private const int MaximumDepth = 3;
 
-    private readonly DepartmentTools _tools = new(database, proposals, task.Id, proposal => events.TryWrite(new OfficeEvent("proposal", Proposal: proposal)));
+    private readonly DepartmentTools _tools = new(database, factory, proposals, task.Id, proposal => events.TryWrite(new OfficeEvent("proposal", Proposal: proposal)));
 
     private int _messages;
 
@@ -28,14 +28,15 @@ internal sealed class OfficeRun(IChatClient model, CompanyDatabase database, Pro
         AIAgent coordinator = CreateAgent(
             Departments.Coordinator,
             """
-            You lead the office of a small bicycle factory and answer the questions of the owner.
+            You lead the office of Heron Garments, a small clothing factory, and answer the questions of the owner.
             You have no data yourself. Ask only the departments that you need, with short questions. When questions do not depend on each other, ask them in the same step.
             A department does not see this conversation, so give it the facts that it needs, but only facts that the owner or a department has told you.
-            Production finds out by itself which parts are missing and when they arrive. Ask Accounting last, when you know the price and the extra costs.
+            Always give the pieces for each size, S, M, L and XL, because the fabric and the stock depend on the size.
+            Ask Finished Goods first what is free, so that Production makes only the rest. Production finds out by itself which materials are missing and when they arrive. Ask Accounting last, when you know the price and the extra costs.
             If two answers do not fit together, ask again once. Look for a way to reach what the owner wants, such as a faster supplier.
             If the owner only asks a question, answer it, and do not ask for proposals.
             If the owner wants something done or prepared, and you already know the facts, do not ask for them again. Choose one plan, and tell the departments exactly what to propose:
-            Purchasing the part, quantity and supplier, Production the product, quantity and first week, and Sales the customer, product, quantity, price and date. Ask all of them that the plan needs.
+            Purchasing the material, quantity and supplier, Production the product, pieces for each size and first week, and Sales the customer, product, pieces for each size, price and date. Ask all of them that the plan needs.
             The owner decides about proposals with a button, so never say that a proposal is already carried out.
             Answer with a clear yes, no or result first, then the reasons with numbers in at most five bullet points. You may use Markdown.
             """,
@@ -80,7 +81,7 @@ internal sealed class OfficeRun(IChatClient model, CompanyDatabase database, Pro
             return $"There is no such department. Choose one of: {string.Join(", ", Departments.All.Select(item => item.Name))}.";
         }
 
-        // If Sales waits for the Warehouse, the Warehouse cannot ask Sales, or both would wait for ever.
+        // If Sales waits for Production, Production cannot ask Sales, or both would wait for ever.
         if (department.Name == sender || waiting.Contains(department.Name))
         {
             return $"{department.Name} is waiting for your answer, so you cannot ask it now. Answer with what you know.";
@@ -108,13 +109,13 @@ internal sealed class OfficeRun(IChatClient model, CompanyDatabase database, Pro
         AIAgent agent = CreateAgent(
             department.Name,
             $"""
-            You are the {department.Name} department of a small bicycle factory. Colleagues ask you questions.
+            You are the {department.Name} department of Heron Garments, a small clothing factory. Colleagues ask you questions.
             Your subject: {department.Description}
             Your rules: {department.Rules}
             Use your tools for facts, and never invent a number. Ask a colleague only if your answer is impossible without a fact that you do not have.
             Colleagues can be wrong about your subject. If a question contains something about it that your tools do not show, say so, and do not repeat it.
-            When somebody asks you to propose, prepare or order something, call your Propose tool. It changes nothing: it only shows the plan to the owner. Otherwise do not call it.
-            Propose exactly what was asked, once, and not several choices.
+            When somebody asks you to propose, prepare or order something, call your Propose tool. It changes nothing: it only shows the plan to the owner. A question about prices or dates is not such a request, so do not propose then.
+            Propose exactly the quantities that were asked, once, without checking them with a colleague again. A new proposal for the same thing replaces the old one.
             Answer the question in at most four sentences.
             """,
             message, [.. waiting, department.Name]);

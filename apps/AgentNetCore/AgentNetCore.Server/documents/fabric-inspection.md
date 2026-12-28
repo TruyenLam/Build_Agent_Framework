@@ -1,0 +1,1 @@
+Fabric inspection: every new roll of fabric is checked before cutting. We check 10 percent of the rolls with the four-point system. A roll with more than 40 points for 100 square metres goes back to the supplier. Check the colour in daylight.

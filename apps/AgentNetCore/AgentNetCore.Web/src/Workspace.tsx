@@ -123,6 +123,7 @@ function decide(message: api.Message, approval: "allowed" | "denied"): api.Messa
 
 /** Changes a message of our server into the form that assistant-ui expects. */
 function toAssistantUi(message: api.Message, index: number): ThreadMessageLike {
+  const waiting = message.parts.filter((part) => part.approval === "waiting");
   return {
     id: String(index),
     role: message.role,
@@ -133,7 +134,7 @@ function toAssistantUi(message: api.Message, index: number): ThreadMessageLike {
             toolCallId: part.toolCallId,
             toolName: part.toolName!,
             args: part.arguments ?? {},
-            artifact: part.details,
+            artifact: { details: part.details, waiting: part === waiting.at(-1) ? waiting.length : 0 },
             result: part.result ?? undefined,
             approval: part.approval
               ? { id: part.toolCallId, approved: part.approval === "waiting" ? undefined : part.approval === "allowed" }

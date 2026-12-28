@@ -12,7 +12,7 @@ export type Message = {
   answer: string | null;
   tools: string;
 };
-export type Proposal = { id: number; task: number; department: string; description: string; status: "waiting" | "done" | "rejected"; result: string | null };
+export type Proposal = { id: number; task: number; department: string; description: string; status: "waiting" | "done" | "rejected" | "replaced"; result: string | null };
 export type Office = { departments: Department[]; tasks: Task[]; messages: Message[]; proposals: Proposal[]; money: number };
 
 export type OfficeEvent =

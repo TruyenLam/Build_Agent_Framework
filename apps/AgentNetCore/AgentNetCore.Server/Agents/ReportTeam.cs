@@ -7,14 +7,14 @@ using Microsoft.Extensions.AI;
 namespace AgentNetCore.Agents;
 
 /// <summary>Three specialists. The assistant can ask the analyst alone, or let all three write a report one after the other.</summary>
-internal sealed class ReportTeam(IChatClient model, SalesData sales)
+internal sealed class ReportTeam(IChatClient model, FactoryData data)
 {
-    [Description("Ask the data analyst a question about two years of sales: revenue, quantity, city, channel, product and time.")]
+    [Description("Ask the data analyst a question about two years of sales and production: revenue, pieces, market, style, colour, size, sewing line, defects, fabric use and time.")]
     public async Task<string> AskAnalyst(
         [Description("The complete question. The analyst does not see the conversation.")] string question, CancellationToken cancellationToken) =>
         (await CreateAnalyst().RunAsync(question, cancellationToken: cancellationToken)).Text;
 
-    [Description("Let the team write a short report about the sales. This takes up to a minute, so use it only when the user asks for a report.")]
+    [Description("Let the team write a short report about sales or production. This takes up to a minute, so use it only when the user asks for a report.")]
     public async Task<string> WriteReport(
         [Description("What the report is about, in one or two sentences.")] string subject, CancellationToken cancellationToken)
     {
@@ -48,14 +48,14 @@ internal sealed class ReportTeam(IChatClient model, SalesData sales)
 
     private AIAgent CreateAnalyst() => model.AsAIAgent(
         instructions: $"""
-            You are a data analyst for a camping shop. The data ends on 30 November 2026.
+            You are a data analyst for a clothing factory. The data ends on 31 December 2026, and today is 4 January 2027. All money is in dollars.
             Use the RunQuery tool to read a DuckDB database. Start with the big picture, then compare the parts. Use at most six queries.
             Name only facts that the data shows. The data can show where and when something changed, but not always why.
             Answer with the most important numbers in at most six sentences.
 
-            The table:
-            {sales.Describe()}
+            The tables:
+            {data.Describe()}
             """,
         name: "Analyst",
-        tools: [AIFunctionFactory.Create(sales.RunQuery, name: nameof(sales.RunQuery))]);
+        tools: [AIFunctionFactory.Create(data.RunQuery, name: nameof(data.RunQuery))]);
 }

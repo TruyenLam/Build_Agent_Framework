@@ -7,7 +7,7 @@ using DuckDB.NET.Data;
 namespace AgentNetCore.Data;
 
 /// <summary>A DuckDB database that the agent can only read.</summary>
-internal sealed class SalesData : IDisposable
+internal sealed class FactoryData : IDisposable
 {
     private const int MaximumRows = 50;
 
@@ -19,7 +19,7 @@ internal sealed class SalesData : IDisposable
 
     private readonly string _description;
 
-    public SalesData(string file)
+    public FactoryData(string file)
     {
         // The file is open only for reading.
         _connection = new DuckDBConnection($"DataSource={file};ACCESS_MODE=READ_ONLY");
@@ -36,21 +36,25 @@ internal sealed class SalesData : IDisposable
         _description = ReadDescription();
     }
 
-    /// <summary>Reads a CSV file into a new database. Only our own code uses this connection.</summary>
-    public static void Import(string csv, string file)
+    /// <summary>Reads the CSV files into a new database. Each file becomes a table. Only our own code uses this connection.</summary>
+    public static void Import(string file, params string[] csvFiles)
     {
         File.Delete(file);
         using var connection = new DuckDBConnection($"DataSource={file}");
         connection.Open();
-        Execute(connection, $"CREATE TABLE sales AS SELECT * FROM read_csv('{csv.Replace("'", "''")}')");
+        foreach (string csv in csvFiles)
+        {
+            Execute(connection, $"CREATE TABLE {Path.GetFileNameWithoutExtension(csv)} AS SELECT * FROM read_csv('{csv.Replace("'", "''")}')");
+        }
     }
 
-    private string ReadDescription() => $"sales\n{Read("SELECT column_name, column_type, min, max, approx_unique FROM (SUMMARIZE sales)")}";
+    private string ReadDescription() => string.Join("\n", new[] { "sales", "production" }.Select(table =>
+        $"{table}\n{Read($"SELECT column_name, column_type, min, max, approx_unique FROM (SUMMARIZE {table})")}"));
 
-    /// <summary>A summary of the table: the columns, their types, and the smallest and largest value of each.</summary>
+    /// <summary>A summary of the tables: the columns, their types, and the smallest and largest value of each.</summary>
     public string Describe() => _description;
 
-    [Description("Run one SQL SELECT query on the sales data and get the rows as text.")]
+    [Description("Run one SQL SELECT query on the data of the factory and get the rows as text.")]
     public string RunQuery([Description("The query, in the SQL of DuckDB.")] string sql)
     {
         Console.WriteLine($"[sql] {sql.ReplaceLineEndings(" ")}");

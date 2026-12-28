@@ -1,0 +1,1 @@
+Issuing materials: the warehouse gives out fabric and trims for one order that is in production, up to the need in the bill of materials. The need already contains the wastage. Only a manager may allow more, for example after a cutting mistake. Return fabric that is left over within two working days.

@@ -15,25 +15,27 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Data
 string data = Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "data")).FullName;
-string salesFile = Path.Combine(data, "sales.duckdb");
-if (!File.Exists(salesFile))
+string factoryFile = Path.Combine(data, "factory.duckdb");
+if (!File.Exists(factoryFile))
 {
-    string csv = Path.Combine(data, "sales.csv");
-    SalesFile.Create(csv);
-    SalesData.Import(csv, salesFile);
+    string sales = Path.Combine(data, "sales.csv");
+    string production = Path.Combine(data, "production.csv");
+    FactoryFiles.CreateSales(sales);
+    FactoryFiles.CreateProduction(production);
+    FactoryData.Import(factoryFile, sales, production);
 }
 
-builder.Services.AddSingleton(new AppDatabase(Path.Combine(data, "app.db")));
-builder.Services.AddSingleton(_ => new SalesData(salesFile));
+builder.Services.AddSingleton(new AppDatabase(Path.Combine(data, "erp.db")));
+builder.Services.AddSingleton(_ => new FactoryData(factoryFile));
 
 // Agents
 builder.Services.AddSingleton(ModelClient.Create());
-builder.Services.AddSingleton<ShopTools>();
+builder.Services.AddSingleton<ErpTools>();
 builder.Services.AddSingleton<ReportTeam>();
 builder.Services.AddSingleton<AssistantFactory>();
 builder.Services.AddSingleton<ConversationStore>();
 builder.Services.AddSingleton<ChatService>();
-builder.Services.AddMcpServer().WithHttpTransport().WithTools<ShopTools>();
+builder.Services.AddMcpServer().WithHttpTransport().WithTools<ErpTools>();
 
 // Security: people have a cookie, and other apps have an API key.
 const string AnyScheme = "CookieOrKey";

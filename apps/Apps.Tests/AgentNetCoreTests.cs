@@ -16,7 +16,7 @@ public class AgentNetCoreTests
     public AgentNetCoreTests() => Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
 
     [Fact]
-    public async Task Refund_waits_for_a_yes_even_after_a_restart()
+    public async Task Material_waits_for_a_yes_even_after_a_restart()
     {
         string? id = null;
         await RunServerAsync(App, runs: 2, async (http, server) =>
@@ -24,10 +24,11 @@ public class AgentNetCoreTests
             await SignInAsync(http, "Mia");
             if (id is null)
             {
-                JsonNode[] question = await ChatAsync(http, new { message = "Refund order 1001" });
+                JsonNode[] question = await ChatAsync(http, new { message = "Issue the fabric for order 1001" });
                 JsonNode tool = question.Single(step => step["type"]!.GetValue<string>() == "tool")["tool"]!;
                 Assert.Equal("waiting", tool["approval"]!.GetValue<string>());
-                Assert.Contains("Anna Berg", tool["details"]!.GetValue<string>());
+                Assert.Contains("Costa Clara", tool["details"]!.GetValue<string>());
+                Assert.Contains("374 m needed, 0 already issued, 500 in stock", tool["details"]!.GetValue<string>());
                 id = question[^1]["conversation"]!["id"]!.GetValue<string>();
 
                 // Another user can neither read it nor decide.
@@ -37,37 +38,40 @@ public class AgentNetCoreTests
                 return;
             }
 
-            Assert.DoesNotContain("Refunded", server.Requests.Last().ToJsonString());
-            Assert.Contains("Refunded 60 euros", ToText(await ChatAsync(http, new { conversationId = id, allowed = true })));
+            Assert.DoesNotContain("Issued 374", server.Requests.Last().ToJsonString());
+            Assert.Contains("Issued 374 m of Pique fabric navy for order 1001. 126 m are left in stock.", ToResults(await ChatAsync(http, new { conversationId = id, allowed = true })));
             Assert.Equal(HttpStatusCode.Conflict, await http.PostForStatusAsync("/api/chat", new { conversationId = id, allowed = true }));
             Assert.Contains("allowed", await http.GetStringAsync($"/api/conversations/{id}"));
 
             Assert.Equal(HttpStatusCode.NoContent, (await http.DeleteAsync($"/api/conversations/{id}")).StatusCode);
             Assert.Equal("[]", await http.GetStringAsync("/api/conversations"));
-        }, new ToolCall("RefundOrder", """{"orderNumber":1001}"""), null);
+        }, new ToolCall("IssueMaterial", """{"orderNumber":1001,"material":"pique fabric navy","quantity":374}"""), null);
     }
 
     [Theory]
-    [InlineData("Mia", "only a manager")]
-    [InlineData("Noah", "Refunded 310 euros")]
-    public Task Only_a_manager_refunds_a_large_amount(string user, string expected) => RunServerAsync(App, async (http, _) =>
+    [InlineData("Mia", 1001, 400, "the order needs only 374 m more. Only a manager")]
+    [InlineData("Noah", 1001, 400, "Issued 400 m")]
+    [InlineData("Noah", 1001, 501, "there are 500 m in stock")]
+    [InlineData("Noah", 1003, 100, "the order is planned")]
+    [InlineData("Noah", 1002, 100, "does not use this material")]
+    public Task The_code_checks_each_issue(string user, int order, int quantity, string expected) => RunServerAsync(App, async (http, _) =>
     {
         await SignInAsync(http, user);
-        string id = await StartAsync(http, "Refund order 1003");
-        Assert.Contains(expected, ToText(await ChatAsync(http, new { conversationId = id, allowed = true })));
-    }, new ToolCall("RefundOrder", """{"orderNumber":1003}"""), null);
+        string id = await StartAsync(http, "Issue fabric");
+        Assert.Contains(expected, ToResults(await ChatAsync(http, new { conversationId = id, allowed = true })));
+    }, new ToolCall("IssueMaterial", $$"""{"orderNumber":{{order}},"material":"Pique fabric navy","quantity":{{quantity}}}"""), null);
 
     [Fact]
     public Task A_new_message_instead_of_a_decision_means_no() => RunServerAsync(App, async (http, server) =>
     {
         await SignInAsync(http, "Mia");
-        string id = await StartAsync(http, "Refund order 1001");
-        JsonNode[] answer = await ChatAsync(http, new { conversationId = id, message = "What does a tent cost?" });
+        string id = await StartAsync(http, "Issue the fabric for order 1001");
+        JsonNode[] answer = await ChatAsync(http, new { conversationId = id, message = "What does a hoodie cost?" });
         Assert.DoesNotContain(answer, step => step["type"]!.GetValue<string>() == "tool");
         Assert.Contains("denied", await http.GetStringAsync($"/api/conversations/{id}"));
         Assert.Contains("The user said no", server.Requests.Last(request => request["tools"] is not null).ToJsonString());
-        Assert.DoesNotContain("Refunded", server.Requests.Last().ToJsonString());
-    }, new ToolCall("RefundOrder", """{"orderNumber":1001}"""), null);
+        Assert.DoesNotContain("Issued 374", server.Requests.Last().ToJsonString());
+    }, new ToolCall("IssueMaterial", """{"orderNumber":1001,"material":"pique fabric navy","quantity":374}"""), null);
 
     [Fact]
     public Task The_assistant_remembers_a_fact_for_one_user() => RunServerAsync(App, async (http, server) =>
@@ -90,8 +94,8 @@ public class AgentNetCoreTests
         Assert.Contains("Fake answer", ToText(await ChatAsync(http, new { message = "Write a report" })));
         string[] requests = [.. server.Requests.Select(request => request.ToJsonString())];
         Assert.Contains(requests, request => request.Contains("Check the report"));
-        Assert.Contains(requests, request => request.Contains("\"role\":\"tool\"") && request.Contains("data analyst for a camping shop"));
-    }, new ToolCall("WriteReport", """{"subject":"All sales"}"""), new ToolCall("RunQuery", """{"sql":"SELECT count(*) FROM sales"}"""), null, null);
+        Assert.Contains(requests, request => request.Contains("\"role\":\"tool\"") && request.Contains("data analyst for a clothing factory"));
+    }, new ToolCall("WriteReport", """{"subject":"All sales"}"""), new ToolCall("RunQuery", """{"sql":"SELECT count(*) FROM sales, production"}"""), null, null);
 
     [Fact]
     public Task Other_programs_need_a_key() => RunServerAsync(App, async (http, _) =>
@@ -106,7 +110,7 @@ public class AgentNetCoreTests
             AdditionalHeaders = new Dictionary<string, string> { ["X-Api-Key"] = WebKey },
         }));
         IList<McpClientTool> tools = await client.ListToolsAsync();
-        Assert.Equal(2, tools.Count);
+        Assert.Equal(4, tools.Count);
         Assert.All(tools, tool => Assert.True(tool.ProtocolTool.Annotations?.ReadOnlyHint));
     });
 
@@ -134,6 +138,9 @@ public class AgentNetCoreTests
         Assert.True(steps[^1]["type"]!.GetValue<string>() == "done", body);
         return steps;
     }
+
+    /// <summary>What the tools gave back.</summary>
+    private static string ToResults(JsonNode[] steps) => string.Join("\n", steps.Select(step => step["tool"]?["result"]?.GetValue<string>()));
 
     private static string ToText(JsonNode[] steps) =>
         string.Concat(steps.Where(step => step["type"]!.GetValue<string>() == "text").Select(step => step["text"]!.GetValue<string>()));

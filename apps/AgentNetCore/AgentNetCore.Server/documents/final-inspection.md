@@ -1,0 +1,1 @@
+Final inspection: finished pieces are checked before packing, with a sample from every carton. The limit is AQL 2.5 for major defects and AQL 4.0 for minor defects. If a lot fails, sewing repairs all pieces and the inspection starts again.

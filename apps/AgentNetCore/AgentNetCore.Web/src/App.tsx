@@ -26,11 +26,11 @@ function SignIn({ onSignIn }: { onSignIn: (user: api.User) => void }) {
   return (
     <main className="sign-in">
       <h1>AgentNetCore</h1>
-      <p>An assistant for the people who work in a camping shop. Who are you today?</p>
+      <p>An assistant for the people who work at Heron Garments, a clothing factory. Who are you today?</p>
       {users.map((user) => (
         <button key={user.name} className="person" onClick={() => api.signIn(user.name).then(onSignIn, (error: Error) => setProblem(error.message))}>
           <strong>{user.name}</strong>
-          <span>{user.isManager ? "Manager, may refund any amount" : "Staff, may refund up to 100 euros"}</span>
+          <span>{user.isManager ? "Manager, may issue more material than an order needs" : "Staff, may issue what an order needs"}</span>
         </button>
       ))}
       {problem && <p className="notice" role="alert">{problem}</p>}

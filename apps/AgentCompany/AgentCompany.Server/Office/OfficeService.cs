@@ -6,7 +6,7 @@ using Microsoft.Extensions.AI;
 namespace AgentCompany.Office;
 
 /// <summary>Takes the questions of the user, one at a time.</summary>
-internal sealed class OfficeService(IChatClient model, CompanyDatabase database, Proposals proposals, OfficeLog log, ILogger<OfficeService> logger)
+internal sealed class OfficeService(IChatClient model, CompanyDatabase database, Factory factory, Proposals proposals, OfficeLog log, ILogger<OfficeService> logger)
 {
     private static readonly TimeSpan s_maximumTime = TimeSpan.FromMinutes(5);
 
@@ -59,7 +59,7 @@ internal sealed class OfficeService(IChatClient model, CompanyDatabase database,
         string answer;
         try
         {
-            answer = await new OfficeRun(_model, database, proposals, log, task, events, logger).RunAsync(earlier, cancellationToken);
+            answer = await new OfficeRun(_model, database, factory, proposals, log, task, events, logger).RunAsync(earlier, cancellationToken);
         }
         catch (Exception error)
         {

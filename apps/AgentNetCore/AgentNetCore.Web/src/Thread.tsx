@@ -3,10 +3,10 @@ import { MarkdownTextPrimitive } from "@assistant-ui/react-markdown";
 import remarkGfm from "remark-gfm";
 
 const suggestions = [
-  "Which camping products are sold out?",
-  "Please refund order 1001.",
-  "Why did revenue fall in autumn 2026?",
-  "Write a report about sales in our stores and online.",
+  "Which materials are too low?",
+  "Please issue the fabric for order 1001.",
+  "Which sewing line uses too much fabric, and since when?",
+  "Write a report about sales in 2026.",
 ];
 
 /** The conversation. assistant-ui gives us the behaviour, and styles.css gives it the look. */
@@ -17,7 +17,7 @@ export function Thread({ notice }: { notice: string }) {
         <AuiIf condition={(state) => state.thread.isEmpty}>
           <section className="welcome">
             <h2>What do you need to find out?</h2>
-            <p>Ask about products, orders, the rules of the shop, or two years of sales.</p>
+            <p>Ask about orders, fabric and trims, finished goods, the rules of the factory, or two years of sales and production.</p>
             {suggestions.map((prompt) => (
               <ThreadPrimitive.Suggestion key={prompt} prompt={prompt} send>{prompt}</ThreadPrimitive.Suggestion>
             ))}
@@ -63,30 +63,38 @@ function AssistantMessage() {
 const Markdown = () => <MarkdownTextPrimitive className="markdown" remarkPlugins={[remarkGfm]} />;
 
 const toolNames: Record<string, string> = {
-  FindProducts: "Look up products",
+  FindProducts: "Look up finished goods",
+  FindMaterials: "Look up fabric and trims",
   FindOrders: "Look up orders",
+  GetBillOfMaterials: "Read the bill of materials",
   AskAnalyst: "Ask the data analyst",
   WriteReport: "Let the team write a report",
-  RefundOrder: "Refund an order",
+  IssueMaterial: "Issue a material",
   Remember: "Remember a fact about you",
   Forget: "Forget a fact about you",
   load_skill: "Read working instructions",
 };
 
-/** One tool, as a mark on the trail of the answer. If it needs a yes, it has two buttons. */
+/** One tool, as a mark on the seam of the answer. If it needs a yes, it has two buttons. */
 function ToolStep({ toolName, args, artifact, result, approval, respondToApproval }: ToolCallMessagePartProps) {
   const isWaiting = approval !== undefined && approval.approved === undefined;
   const state = isWaiting ? "waiting" : approval?.approved === false ? "denied" : result === undefined ? "running" : "done";
   const values = Object.entries(args).filter(([, value]) => value);
 
   if (isWaiting) {
+    // One decision counts for all materials that wait, so only the last card has the buttons.
+    const { details, waiting } = artifact as { details: string; waiting: number };
     return (
       <div className="step" data-state={state}>
-        <strong>Refund order {String(args.orderNumber)}?</strong>
-        <p>{String(artifact ?? "")}</p>
-        <p>The customer gets the money back. You cannot undo this.</p>
-        <button className="allow" onClick={() => respondToApproval({ approved: true })}>Refund</button>
-        <button onClick={() => respondToApproval({ approved: false })}>Do not refund</button>
+        <strong>Issue {String(args.quantity)} of {String(args.material)} for order {String(args.orderNumber)}?</strong>
+        <pre>{details}</pre>
+        {waiting > 0 && (
+          <>
+            <p>The material leaves the stock at once.</p>
+            <button className="allow" onClick={() => respondToApproval({ approved: true })}>{waiting > 1 ? `Issue all ${waiting}` : "Issue"}</button>
+            <button onClick={() => respondToApproval({ approved: false })}>{waiting > 1 ? "Issue nothing" : "Do not issue"}</button>
+          </>
+        )}
       </div>
     );
   }

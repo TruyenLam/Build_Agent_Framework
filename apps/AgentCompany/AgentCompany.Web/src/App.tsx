@@ -82,8 +82,8 @@ export function App() {
       <div className="app">
         <header>
           <h1>AgentCompany</h1>
-          <p>Bicycle factory, Monday 4 January 2027</p>
-          <p className="money">{office.money.toLocaleString("en")} euros in the bank</p>
+          <p>Heron Garments, Monday 4 January 2027</p>
+          <p className="money">{Math.round(office.money).toLocaleString("en")} dollars in the bank</p>
           <button onClick={startAgain} disabled={isRunning}>Start again</button>
         </header>
         <Chat notice={notice} />

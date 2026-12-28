@@ -35,7 +35,7 @@ export function FloorPlan({ departments, messages, isRunning }: { departments: D
         const isBusy = isRunning && (name === coordinator || messages.some((message) => message.receiver === name && message.answer === null));
         return (
           <g key={name} className={isBusy ? "desk busy" : "desk"} data-name={name} transform={`translate(${x} ${y})`}>
-            <rect x="-58" y="-19" width="116" height="38" rx="19" />
+            <rect x="-68" y="-19" width="136" height="38" rx="19" />
             <text textAnchor="middle" dy="5">{name}</text>
           </g>
         );
@@ -44,7 +44,7 @@ export function FloorPlan({ departments, messages, isRunning }: { departments: D
   );
 }
 
-const states = { done: "Done", rejected: "You said no" };
+const states = { done: "Done", rejected: "You said no", replaced: "Replaced by a new one" };
 
 /** What the departments want to do. Only the owner can say yes. */
 export function Decisions({ proposals, onDecide }: { proposals: Proposal[]; onDecide: (id: number, approved: boolean) => void }) {

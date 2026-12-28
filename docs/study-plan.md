@@ -237,12 +237,12 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 - Run [AgentNetCore](../apps/AgentNetCore/README.md) and try the questions on its page
 - Choose one row of the table "Every part comes from a lesson", and compare the code with the lesson
-- Answer: The model asks for a refund. Which two checks come before the money goes back?
+- Answer: The model asks to issue fabric. Which two checks come before the fabric leaves the stock?
 
 <details>
 <summary>Show the answer</summary>
 
-- The user must say yes, and then the code checks the order, the amount and the role of the user.
+- The user must say yes, and then the code checks the order, the stock, the bill of materials and the role of the user.
 
 </details>
 

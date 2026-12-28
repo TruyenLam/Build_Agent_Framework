@@ -1,14 +1,14 @@
-/* The look comes from hiking trails: painted marks along a path show each step of the agent. */
+/* The look comes from the cutting table: indigo cloth, tailor's chalk, and an orange seam that joins the steps of the agent. */
 :root {
-  --fog: #e4ecec;
-  --paper: #fafcfc;
-  --spruce: #17352f;
-  --moss: #4c6f64;
-  --line: #bccdca;
-  --blaze: #f2b705;
-  --rust: #a63a22;
-  color: var(--spruce);
-  background: var(--fog);
+  --cloth: #e6e9f0;
+  --chalk: #fbfbfd;
+  --indigo: #1e2a4a;
+  --faded: #55617f;
+  --fold: #bfc7d8;
+  --seam: #e8772e;
+  --pin: #b3261e;
+  color: var(--indigo);
+  background: var(--cloth);
   font: 400 16px/1.55 "Overpass Variable", system-ui, sans-serif;
 }
 
@@ -21,32 +21,32 @@ button {
   font: inherit;
   color: inherit;
   background: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--fold);
   border-radius: 6px;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
 }
-button:hover:not(:disabled) { border-color: var(--spruce); }
+button:hover:not(:disabled) { border-color: var(--indigo); }
 button:disabled { opacity: 0.5; cursor: default; }
-:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--seam); outline-offset: 2px; }
 
-.notice { color: var(--rust); font-weight: 600; }
+.notice { color: var(--pin); font-weight: 600; }
 
 /* Sign in */
 .sign-in { max-width: 27rem; margin: 16vh auto 0; padding: 0 1.25rem; display: grid; gap: 0.9rem; }
 .sign-in h1 { font-size: 2.6rem; }
-.person { display: grid; text-align: left; padding: 0.8rem 1.1rem; background: var(--paper); border-left: 10px solid var(--blaze); }
-.person span, .hint { color: var(--moss); }
+.person { display: grid; text-align: left; padding: 0.8rem 1.1rem; background: var(--chalk); border-left: 10px solid var(--seam); }
+.person span, .hint { color: var(--faded); }
 
 /* Workspace */
 .workspace { display: grid; grid-template-columns: 17rem 1fr; height: 100dvh; }
-nav { background: var(--spruce); color: var(--fog); display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem 1rem; min-height: 0; }
+nav { background: var(--indigo); color: var(--cloth); display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem 1rem; min-height: 0; }
 nav h1 { font-size: 1.35rem; }
-nav button { border-color: var(--moss); }
-nav button:hover:not(:disabled) { border-color: var(--fog); }
+nav button { border-color: var(--faded); }
+nav button:hover:not(:disabled) { border-color: var(--cloth); }
 nav ul { list-style: none; margin: 0; padding: 0.3rem; flex: 1; overflow-y: auto; }
 nav li { display: flex; align-items: center; border-left: 4px solid transparent; }
-nav li[aria-current] { border-color: var(--blaze); font-weight: 700; }
+nav li[aria-current] { border-color: var(--seam); font-weight: 700; }
 nav li button { border: 0; }
 nav .title { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 nav .delete { opacity: 0.6; padding: 0.45rem 0.6rem; }
@@ -59,31 +59,32 @@ nav footer { display: flex; justify-content: space-between; align-items: center;
 .viewport > *, .composer, .thread > .notice { width: 100%; max-width: 46rem; margin-inline: auto; }
 .welcome { display: grid; gap: 0.7rem; justify-items: start; padding-top: 12vh; }
 .welcome h2 { font-size: 2rem; }
-.welcome p { margin-bottom: 0.6rem; color: var(--moss); }
-.welcome button { background: var(--paper); text-align: left; }
+.welcome p { margin-bottom: 0.6rem; color: var(--faded); }
+.welcome button { background: var(--chalk); text-align: left; }
 
 .message { margin-bottom: 1.6rem; overflow-wrap: anywhere; }
-.user { width: fit-content; max-width: 34rem; margin-right: calc((100% - min(100%, 46rem)) / 2); background: var(--spruce); color: var(--paper); border-radius: 10px; padding: 0.6rem 1rem; }
+.user { width: fit-content; max-width: 34rem; margin-right: calc((100% - min(100%, 46rem)) / 2); background: var(--indigo); color: var(--chalk); border-radius: 10px; padding: 0.6rem 1rem; }
 .user p { white-space: pre-wrap; }
 
-/* The trail: a line with one mark for each step */
+/* The seam: a stitched line with one mark for each step */
 .assistant { position: relative; padding-left: 2rem; }
-.assistant::before { content: ""; position: absolute; left: 5px; top: 0.4rem; bottom: 0.4rem; width: 2px; background: var(--line); }
+.assistant::before { content: ""; position: absolute; left: 5px; top: 0.4rem; bottom: 0.4rem; border-left: 2px dashed var(--seam); }
 .step { position: relative; margin: 0 0 0.7rem; }
-.step::before { content: ""; position: absolute; left: -2rem; top: 0.15rem; width: 12px; height: 1.25rem; border-radius: 2px; background: var(--moss); }
-.step[data-state="running"]::before { background: var(--paper); border: 2px solid var(--moss); }
-.step[data-state="denied"]::before { background: var(--rust); }
-.step[data-state="waiting"]::before { background: var(--blaze); height: calc(100% - 0.3rem); }
+.step::before { content: ""; position: absolute; left: -2rem; top: 0.15rem; width: 12px; height: 1.25rem; border-radius: 2px; background: var(--faded); }
+.step[data-state="running"]::before { background: var(--chalk); border: 2px solid var(--faded); }
+.step[data-state="denied"]::before { background: var(--pin); }
+.step[data-state="waiting"]::before { background: var(--seam); height: calc(100% - 0.3rem); }
 .step summary { cursor: pointer; font-weight: 600; }
-.step summary span { margin-left: 0.6rem; font-weight: 400; color: var(--moss); }
-.step p { color: var(--moss); }
-.step pre { white-space: pre-wrap; font: inherit; font-size: 0.93rem; background: var(--paper); border-radius: 6px; padding: 0.7rem 0.9rem; margin: 0.4rem 0; max-height: 18rem; overflow-y: auto; }
-.step[data-state="waiting"] { background: var(--paper); border-radius: 8px; padding: 0.9rem 1.1rem; }
+.step summary span { margin-left: 0.6rem; font-weight: 400; color: var(--faded); }
+.step p { color: var(--faded); }
+.step pre { white-space: pre-wrap; font: inherit; font-size: 0.93rem; background: var(--chalk); border-radius: 6px; padding: 0.7rem 0.9rem; margin: 0.4rem 0; max-height: 18rem; overflow-y: auto; }
+.step[data-state="waiting"] { background: var(--chalk); border-radius: 8px; padding: 0.9rem 1.1rem; }
 .step[data-state="waiting"] strong { font-size: 1.1rem; }
-.step[data-state="waiting"] p + p { margin-bottom: 0.7rem; }
+.step[data-state="waiting"] p { margin-bottom: 0.7rem; }
+.step[data-state="waiting"] pre { background: var(--cloth); }
 .step[data-state="waiting"] button { margin-right: 0.6rem; }
-.step .allow { background: var(--blaze); border-color: var(--blaze); font-weight: 700; }
-.working { color: var(--moss); }
+.step .allow { background: var(--seam); border-color: var(--seam); font-weight: 700; }
+.working { color: var(--faded); }
 .working::after { content: ""; animation: dots 1.4s steps(1) infinite; }
 @keyframes dots { 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
 
@@ -94,12 +95,12 @@ nav footer { display: flex; justify-content: space-between; align-items: center;
 .markdown ul, .markdown ol { padding-left: 1.3rem; }
 .markdown h1, .markdown h2, .markdown h3 { font-size: 1.15rem; margin: 1.1rem 0 0.3rem; }
 .markdown table { border-collapse: collapse; display: block; overflow-x: auto; }
-.markdown th, .markdown td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.9rem 0.35rem 0; text-align: left; font-variant-numeric: tabular-nums; }
+.markdown th, .markdown td { border-bottom: 1px solid var(--fold); padding: 0.35rem 0.9rem 0.35rem 0; text-align: left; font-variant-numeric: tabular-nums; }
 
-.composer { display: flex; gap: 0.6rem; align-items: flex-end; padding: 0.6rem; margin-bottom: 1.25rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
-.composer:focus-within { border-color: var(--spruce); }
+.composer { display: flex; gap: 0.6rem; align-items: flex-end; padding: 0.6rem; margin-bottom: 1.25rem; background: var(--chalk); border: 1px solid var(--fold); border-radius: 10px; }
+.composer:focus-within { border-color: var(--indigo); }
 .composer textarea { flex: 1; font: inherit; color: inherit; background: none; border: 0; outline: 0; resize: none; padding: 0.45rem 0.5rem; max-height: 10rem; }
-.composer button { background: var(--spruce); color: var(--paper); font-weight: 600; }
+.composer button { background: var(--indigo); color: var(--chalk); font-weight: 600; }
 .thread > .notice { padding: 0 0.5rem 0.6rem; }
 
 @media (max-width: 46rem) {

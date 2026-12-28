@@ -1,4 +1,4 @@
-/* Each department has the colour of a bicycle frame, in the plan, in the messages and in the decisions. */
+/* Each department has the colour of a thread, in the plan, in the messages and in the decisions. */
 :root {
   --ground: #e9e8ef;
   --paper: #fbfbfd;
@@ -11,7 +11,8 @@
 }
 [data-name="Coordinator"] { --own: #262338; }
 [data-name="Sales"] { --own: #b93349; }
-[data-name="Warehouse"] { --own: #1f6f91; }
+[data-name="Materials"] { --own: #1f6f91; }
+[data-name="Finished Goods"] { --own: #0f7468; }
 [data-name="Production"] { --own: #9a5b00; }
 [data-name="Purchasing"] { --own: #45702a; }
 [data-name="Accounting"] { --own: #70459a; }
@@ -91,7 +92,7 @@ header .money { margin-left: auto; color: var(--ink); font-weight: 650; font-var
   .app { display: block; height: auto; }
   .chat { height: 80dvh; }
   .office { border: 0; border-top: 1px solid var(--line); overflow: visible; padding-inline: 1rem; }
-  .desk text { font-size: 18px; }
+  .desk text { font-size: 17px; }
   .decision { flex-wrap: wrap; }
   .decision p { flex-basis: 100%; }
 }

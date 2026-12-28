@@ -1,0 +1,1 @@
+Shipping and packing: one carton holds 40 pieces of one style, colour and size. Goods must be in the finished goods warehouse three working days before the delivery date. A customer accepts 3 percent more or less than the ordered pieces.

@@ -8,8 +8,9 @@ using Shared;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 string data = Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "data")).FullName;
-builder.Services.AddSingleton(new CompanyDatabase(Path.Combine(data, "company.db")));
+builder.Services.AddSingleton(new CompanyDatabase(Path.Combine(data, "garments.db")));
 builder.Services.AddSingleton(ModelClient.Create());
+builder.Services.AddSingleton<Factory>();
 builder.Services.AddSingleton<Proposals>();
 builder.Services.AddSingleton<OfficeLog>();
 builder.Services.AddSingleton<OfficeService>();

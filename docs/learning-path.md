@@ -62,5 +62,5 @@ Follow the lessons in order. Each one adds one new idea.
 
 | Application | What it shows |
 |---|---|
-| [AgentNetCore](../apps/AgentNetCore/README.md) | An assistant for a shop, with a server in C# and a chat window in the browser |
-| [AgentCompany](../apps/AgentCompany/README.md) | A simulated factory: each department is an agent, a coordinator leads them, and they ask each other |
+| [AgentNetCore](../apps/AgentNetCore/README.md) | An ERP assistant for a clothing factory, with a server in C# and a chat window in the browser |
+| [AgentCompany](../apps/AgentCompany/README.md) | A simulated clothing factory: each department is an agent, a coordinator leads them, and they ask each other |

@@ -3,9 +3,9 @@ import { MarkdownTextPrimitive } from "@assistant-ui/react-markdown";
 import remarkGfm from "remark-gfm";
 
 const suggestions = [
-  "Radhaus Nord wants 80 city bikes by 12 February 2027 with 5% discount. Can we do it, and is it worth it?",
+  "Nordhaven Fashion wants 1200 navy polo shirts by 12 February 2027 with 5% discount: 200 S, 400 M, 400 L, 200 XL. Can we do it, and is it worth it?",
   "Prepare everything that is needed for this order, so that I can decide.",
-  "How many cargo bikes can we have ready by the end of February?",
+  "How many grey hoodies can we have ready by the end of February?",
 ];
 
 /** The conversation of the owner with the coordinator. */

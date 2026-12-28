@@ -1,0 +1,61 @@
+# Build Agent Framework
+
+Learn [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/) by running small C# programs, from a first agent to complete applications.
+
+This free, open-source course is for C# developers who are new to AI agents. You do not need any experience with AI. Each lesson is a console project with one new idea. This is a community project and is not affiliated with Microsoft.
+
+## Quick start
+
+You need [Visual Studio 2026](https://visualstudio.microsoft.com/) and [Ollama](https://ollama.com/download). Ollama runs a language model on your own computer, so it is free and needs no account.
+
+1. In a terminal, download a model:
+
+   ```
+   ollama pull llama3.2
+   ```
+
+2. In Visual Studio, choose **Clone a repository** and enter `https://github.com/TruyenLam/Build_Agent_Framework.git`.
+3. Open `AgentFrameworkLearning.slnx`.
+4. In Solution Explorer, right-click `01.TalkToAModel`, choose **Set as Startup Project**, and press **Ctrl+F5**.
+
+No Visual Studio? The lessons also run from the command line with the .NET 10 SDK. See [Setup](docs/setup.md#without-visual-studio).
+
+To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setup](docs/setup.md).
+
+## Start here
+
+| Lesson | What you learn |
+|---|---|
+| [01. Talk to a model](src/00-Start-Here/01.TalkToAModel/README.md) | Understand what a language model does and call one |
+
+## Basics: one agent
+
+| Lesson | What you learn |
+|---|---|
+| [01. First agent](src/01-Basics/01.FirstAgent/README.md) | Create an agent and stream its answer |
+| [02. Tools](src/01-Basics/02.Tools/README.md) | Let an agent call your C# code |
+| [03. Conversations](src/01-Basics/03.Conversations/README.md) | Remember earlier messages |
+
+## Intermediate: more capable agents
+
+| Lesson | What you learn |
+|---|---|
+| [01. Structured output](src/02-Intermediate/01.StructuredOutput/README.md) | Get data back instead of text |
+
+## Advanced: workflows and several agents
+
+| Lesson | What you learn |
+|---|---|
+| [01. First workflow](src/03-Advanced/01.FirstWorkflow/README.md) | Connect steps in a fixed order |
+| [02. Sequential agents](src/03-Advanced/02.SequentialAgents/README.md) | Make two agents work together |
+
+More lessons are planned. See the [learning path](docs/learning-path.md). For AI terms you do not know, see the [glossary](docs/glossary.md).
+
+## How the repository is organised
+
+- `src/` holds the lessons, grouped by level. No lesson depends on another.
+- `src/Shared/` only connects the lessons to a model. All other code stays in the lesson, where you can see it.
+- `tests/` runs every lesson against a fake model, so Test Explorer and `dotnet test` need no API key.
+- `docs/` holds the setup guide, the learning path and the glossary.
+
+Every lesson page uses the same headings: Goal, New words, Run it, How it works, Try it yourself, Next.

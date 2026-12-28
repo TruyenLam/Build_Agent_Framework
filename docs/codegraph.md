@@ -131,6 +131,8 @@ sequenceDiagram
 | [LessonRunner.cs](../tests/Lessons.Tests/LessonRunner.cs) | Starts a copy of a lesson or of a sample answer |
 | [AgentNetCore](../apps/AgentNetCore/README.md) | A complete application. Its page shows which part comes from which lesson |
 | [AgentNetCoreTests.cs](../apps/Apps.Tests/AgentNetCoreTests.cs) | Runs the server of the application with the fake model |
+| [AgentCompany](../apps/AgentCompany/README.md) | A simulated company with one agent for each department |
+| [AgentCompanyTests.cs](../apps/Apps.Tests/AgentCompanyTests.cs) | Runs the server of the company with the fake model |
 | [answers/](../answers/README.md) | Sample answers, with their own solution file and tests |
 | [Directory.Packages.props](../Directory.Packages.props) | Holds all package versions |
 | [Directory.Build.props](../Directory.Build.props) | Holds the settings that all projects share |

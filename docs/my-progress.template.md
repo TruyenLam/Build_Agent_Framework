@@ -91,6 +91,12 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] Compare one part with its lesson
 - [ ] Answer the question of week 15
 
+## Week 16: a company of agents
+
+- [ ] Run AgentCompany
+- [ ] Do one exercise of its page
+- [ ] Answer the question of week 16
+
 ## My own project
 
 - [ ] Build a small project of my own

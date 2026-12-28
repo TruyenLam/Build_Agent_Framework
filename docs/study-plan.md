@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in fifteen weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in sixteen weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -243,6 +243,20 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 <summary>Show the answer</summary>
 
 - The user must say yes, and then the code checks the order, the amount and the role of the user.
+
+</details>
+
+## Week 16: a company of agents
+
+- Run [AgentCompany](../apps/AgentCompany/README.md) and try the four steps on its page
+- Open the messages under "Who asked whom", and find a question that one department asked another
+- Do one exercise of "Try it yourself"
+- Answer: Why does the code count the messages, and not the model?
+
+<details>
+<summary>Show the answer</summary>
+
+- A model does not know when a conversation is too long, and it can forget a rule. The code always stops at the limit.
 
 </details>
 

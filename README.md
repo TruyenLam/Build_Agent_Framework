@@ -85,6 +85,7 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | Application | What it shows |
 |---|---|
 | [AgentNetCore](apps/AgentNetCore/README.md) | An assistant for a shop, with a server in C# and a chat window in the browser |
+| [AgentCompany](apps/AgentCompany/README.md) | A simulated factory: each department is an agent, a coordinator leads them, and they ask each other |
 
 To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 

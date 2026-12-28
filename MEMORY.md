@@ -49,10 +49,11 @@ Every lesson also has a sample answer in [answers/](answers/README.md). All of t
 
 The application [AgentNetCore](apps/AgentNetCore/README.md) is ready. It was tried in the browser with the default model on 2026-12-28, on a wide and a narrow screen.
 
+The application [AgentCompany](apps/AgentCompany/README.md) is ready. It simulates a factory with five departments and a coordinator. It was tried in the browser with the default model on 2026-12-28, on a wide and a narrow screen.
+
 ## Next steps
 
-1. Build an advanced application that simulates a company. Each department is an agent, a central agent coordinates them, and the agents can talk to each other.
-2. Improve the lessons with what learners find difficult.
+1. Improve the lessons with what learners find difficult.
 
 ## Decisions
 
@@ -72,6 +73,7 @@ The application [AgentNetCore](apps/AgentNetCore/README.md) is ready. It was tri
 | Applications are in `apps/`: the server is C#, and only the user interface needs Node.js | The user interface uses assistant-ui, which is a React library |
 | The built user interface (`wwwroot`) is not in Git | It is made from the source with `npm run build` |
 | AgentNetCore has its own small event format instead of AG-UI | Learners can read every step, and the server decides which details the user sees |
+| In AgentCompany, agents talk through one tool, `AskColleague`, and not through a group chat | Each department reads only its own questions, and the code can count, limit and log every message |
 | Tests use a fake model | They are free and need no key |
 | Run each new or changed lesson once with the default model before it is done | Real answers show problems that the fake model hides |
 
@@ -89,6 +91,8 @@ The application [AgentNetCore](apps/AgentNetCore/README.md) is ready. It was tri
 - SQLite reads a file outside the database with `ATTACH`, and DuckDB with functions such as `read_csv`. Read-only mode does not stop that, so `SafeDatabase` and `SalesData` have extra limits.
 - The test helper gives every lesson `CLIENT_KEYS` with two known keys. Without it, the servers print a new key at each start.
 - In AgentNetCore, the browser shows the messages that the server sends (`useExternalStoreRuntime`), so the server alone knows the truth. When one tool of an answer needs approval, the framework waits with all tools of that answer. `ChatService` says yes to the harmless ones by itself.
+- In AgentCompany, agents believe what a colleague says, even if it is wrong. The code therefore checks each proposal again when the owner approves it.
+- After a step is carried out, the tools must show it. If not, the agents plan or pay it a second time.
 - `dotnet test` also runs `apps/Apps.Tests`. It does not test the user interface, so run `npm run build` and try the page in a browser after a change.
 - OpenRouter can send a request to different companies. Not all of them support structured output.
 

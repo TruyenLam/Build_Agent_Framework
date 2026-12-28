@@ -13,6 +13,7 @@ The new words from all lessons, in alphabetical order.
 | Column store | A database that keeps the values of each column together, so sums over many rows are fast. |
 | Concurrent | At the same time. |
 | Context provider | A class that gives the agent extra information or tools before each answer. |
+| Coordinator | An agent that asks other agents and writes the final answer. |
 | CSV | A text file with one row on each line and commas between the values. |
 | Description | A text in the `[Description]` attribute that tells the model what a tool is for. |
 | DuckDB | A database for analysis that runs inside your program. |
@@ -37,6 +38,7 @@ The new words from all lessons, in alphabetical order.
 | OpenAPI | A description of an API that other programs can read. |
 | Prompt | The text you send to the model. |
 | Prompt injection | A text that tries to give your agent instructions, for example hidden in an email or a web page. |
+| Proposal | A step that an agent wants to take. The program does it only after a person approves it. |
 | Proxy | A server that receives a request, checks it and sends it on to another server. |
 | RAG (retrieval-augmented generation) | First search your documents, then give the model what you found together with the question. |
 | Rate limit | The largest number of requests that an app may send in a certain time. |

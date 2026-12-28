@@ -109,3 +109,7 @@ The application saves its data in `AgentNetCore.Server/bin/Debug/net10.0/data`. 
 - Use HTTPS.
 - Decide how long you keep conversations and the log of tool calls. Both can contain private data.
 - Tell the users that their messages go to a model service.
+
+## Next
+
+See how several agents work together like the departments of a company: [AgentCompany](../AgentCompany/README.md)

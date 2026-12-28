@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/apps/">
+    <Project Path="apps/AgentCompany/AgentCompany.Server/AgentCompany.Server.csproj" />
     <Project Path="apps/AgentNetCore/AgentNetCore.Server/AgentNetCore.Server.csproj" />
     <Project Path="apps/Apps.Tests/Apps.Tests.csproj" />
   </Folder>

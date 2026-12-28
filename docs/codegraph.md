@@ -129,6 +129,8 @@ sequenceDiagram
 | [LessonTests.cs](../tests/Lessons.Tests/LessonTests.cs) | Runs each lesson and checks its result |
 | [FakeModelServer.cs](../tests/Lessons.Tests/FakeModelServer.cs) | Pretends to be a model service |
 | [LessonRunner.cs](../tests/Lessons.Tests/LessonRunner.cs) | Starts a copy of a lesson or of a sample answer |
+| [AgentNetCore](../apps/AgentNetCore/README.md) | A complete application. Its page shows which part comes from which lesson |
+| [AgentNetCoreTests.cs](../apps/Apps.Tests/AgentNetCoreTests.cs) | Runs the server of the application with the fake model |
 | [answers/](../answers/README.md) | Sample answers, with their own solution file and tests |
 | [Directory.Packages.props](../Directory.Packages.props) | Holds all package versions |
 | [Directory.Build.props](../Directory.Build.props) | Holds the settings that all projects share |

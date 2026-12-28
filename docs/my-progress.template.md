@@ -85,6 +85,12 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] 05-Real-Systems, 05.ModelProxy
 - [ ] Answer the question of week 14
 
+## Week 15: a complete application
+
+- [ ] Run AgentNetCore
+- [ ] Compare one part with its lesson
+- [ ] Answer the question of week 15
+
 ## My own project
 
 - [ ] Build a small project of my own

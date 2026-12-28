@@ -57,3 +57,9 @@ Follow the lessons in order. Each one adds one new idea.
 | [03. MCP server](../src/05-Real-Systems/03.McpServer/README.md) | Offer your tools to every AI program |
 | [04. Backend API](../src/05-Real-Systems/04.BackendApi/README.md) | Offer your agent to websites, apps and other platforms |
 | [05. Model proxy](../src/05-Real-Systems/05.ModelProxy/README.md) | Keep the API key in one place and limit its use |
+
+## Applications: everything together
+
+| Application | What it shows |
+|---|---|
+| [AgentNetCore](../apps/AgentNetCore/README.md) | An assistant for a shop, with a server in C# and a chat window in the browser |

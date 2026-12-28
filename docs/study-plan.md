@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in fourteen weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in fifteen weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -230,6 +230,19 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 <summary>Show the answer</summary>
 
 - The key is in one place, and you can stop or limit each app without changing the key.
+
+</details>
+
+## Week 15: a complete application
+
+- Run [AgentNetCore](../apps/AgentNetCore/README.md) and try the questions on its page
+- Choose one row of the table "Every part comes from a lesson", and compare the code with the lesson
+- Answer: The model asks for a refund. Which two checks come before the money goes back?
+
+<details>
+<summary>Show the answer</summary>
+
+- The user must say yes, and then the code checks the order, the amount and the role of the user.
 
 </details>
 

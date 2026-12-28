@@ -80,6 +80,12 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | [04. Backend API](src/05-Real-Systems/04.BackendApi/README.md) | Offer your agent to websites, apps and other platforms |
 | [05. Model proxy](src/05-Real-Systems/05.ModelProxy/README.md) | Keep the API key in one place and limit its use |
 
+## Applications: everything together
+
+| Application | What it shows |
+|---|---|
+| [AgentNetCore](apps/AgentNetCore/README.md) | An assistant for a shop, with a server in C# and a chat window in the browser |
+
 To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 
 For AI terms you do not know, see the [glossary](docs/glossary.md).
@@ -88,6 +94,7 @@ For AI terms you do not know, see the [glossary](docs/glossary.md).
 
 - `src/` holds the lessons, grouped by level. No lesson depends on another.
 - `src/Shared/` only connects the lessons to a model. All other code stays in the lesson, where you can see it.
+- `apps/` holds complete applications. Their user interfaces are written in TypeScript and need Node.js. The lessons do not.
 - `answers/` holds [hints and sample answers](answers/README.md) for the exercises. Try each exercise first.
 - `tests/` runs every lesson against a fake model, so Test Explorer and `dotnet test` need no API key.
 - `docs/` holds the setup guide, the study plan, the learning path, the glossary and the [codegraph](docs/codegraph.md), a map of the code.

@@ -64,6 +64,6 @@ Try it first. If you are stuck, there is a [hint and the sample answer](../../..
 
 ## Next
 
-You have finished all lessons. Build something of your own. The [study plan](../../../docs/study-plan.md) has some ideas.
+You have finished all lessons. Now see how the parts work together in a complete application: [AgentNetCore](../../../apps/AgentNetCore/README.md)
 
 To read more: [HttpClient guidelines](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) and the [OpenRouter API](https://openrouter.ai/docs/api-reference/overview)

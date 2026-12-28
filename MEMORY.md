@@ -47,11 +47,12 @@ Last updated: 2026-12-28
 
 Every lesson also has a sample answer in [answers/](answers/README.md). All of them pass with the fake model. Those that use a model were also run once with the default model on 2026-12-28.
 
+The application [AgentNetCore](apps/AgentNetCore/README.md) is ready. It was tried in the browser with the default model on 2026-12-28, on a wide and a narrow screen.
+
 ## Next steps
 
-1. Build the application AgentNetCore: the backend is C# and uses everything from the course, and the user interface is [assistant-ui](https://www.assistant-ui.com/) (TypeScript). Only this application needs Node.js.
-2. Build an advanced application that simulates a company. Each department is an agent, a central agent coordinates them, and the agents can talk to each other.
-3. Improve the lessons with what learners find difficult.
+1. Build an advanced application that simulates a company. Each department is an agent, a central agent coordinates them, and the agents can talk to each other.
+2. Improve the lessons with what learners find difficult.
 
 ## Decisions
 
@@ -68,6 +69,9 @@ Every lesson also has a sample answer in [answers/](answers/README.md). All of t
 | Each learner keeps their progress in `my-progress.md`, which Git ignores | Progress stays private and never conflicts with updates |
 | The license is MIT | Anyone may use, change and share the course if they keep the copyright notice |
 | The sample answers are in `answers/`, with their own solution file `answers/Answers.slnx` | Learners do not see an answer by accident, and a lesson that a learner has changed cannot break an answer |
+| Applications are in `apps/`: the server is C#, and only the user interface needs Node.js | The user interface uses assistant-ui, which is a React library |
+| The built user interface (`wwwroot`) is not in Git | It is made from the source with `npm run build` |
+| AgentNetCore has its own small event format instead of AG-UI | Learners can read every step, and the server decides which details the user sees |
 | Tests use a fake model | They are free and need no key |
 | Run each new or changed lesson once with the default model before it is done | Real answers show problems that the fake model hides |
 
@@ -84,6 +88,8 @@ Every lesson also has a sample answer in [answers/](answers/README.md). All of t
 - Tests run a copy of each lesson, so they never change the files of a learner. A test can give the fake model a script of tool calls.
 - SQLite reads a file outside the database with `ATTACH`, and DuckDB with functions such as `read_csv`. Read-only mode does not stop that, so `SafeDatabase` and `SalesData` have extra limits.
 - The test helper gives every lesson `CLIENT_KEYS` with two known keys. Without it, the servers print a new key at each start.
+- In AgentNetCore, the browser shows the messages that the server sends (`useExternalStoreRuntime`), so the server alone knows the truth. When one tool of an answer needs approval, the framework waits with all tools of that answer. `ChatService` says yes to the harmless ones by itself.
+- `dotnet test` also runs `apps/Apps.Tests`. It does not test the user interface, so run `npm run build` and try the page in a browser after a change.
 - OpenRouter can send a request to different companies. Not all of them support structured output.
 
 ## How to add a lesson

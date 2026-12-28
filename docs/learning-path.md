@@ -1,6 +1,6 @@
 # Learning path
 
-Follow the lessons in order. Each one adds one new idea. The planned lessons are not written yet, so their links go to Microsoft's documentation, and their order may change.
+Follow the lessons in order. Each one adds one new idea. The capstone is not written yet.
 
 ## Start here
 
@@ -36,14 +36,11 @@ Follow the lessons in order. Each one adds one new idea. The planned lessons are
 | [01. First workflow](../src/03-Advanced/01.FirstWorkflow/README.md) | Connect steps in a fixed order |
 | [02. Sequential agents](../src/03-Advanced/02.SequentialAgents/README.md) | Make two agents work together |
 | [03. Hosting](../src/03-Advanced/03.Hosting/README.md) | Put an agent behind a web address |
-
-Planned:
-
-- [Agents that work at the same time](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/concurrent)
-- [Agents that hand over to each other](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff)
-- [Agents in a group chat](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat)
-- [Ask a person for approval](https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop)
-- [Pause and resume a workflow](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)
+| [04. Concurrent agents](../src/03-Advanced/04.ConcurrentAgents/README.md) | Ask several agents at the same time |
+| [05. Handoff](../src/03-Advanced/05.Handoff/README.md) | Let an agent pass a question to a colleague |
+| [06. Group chat](../src/03-Advanced/06.GroupChat/README.md) | Let agents discuss a text until it is good |
+| [07. Human approval in a workflow](../src/03-Advanced/07.HumanApproval/README.md) | Wait for a person in the middle of a workflow |
+| [08. Checkpoints](../src/03-Advanced/08.Checkpoints/README.md) | Continue a workflow after a stop |
 
 ## Capstone
 

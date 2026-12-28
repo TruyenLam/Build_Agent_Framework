@@ -33,12 +33,16 @@ Last updated: 2026-12-28
 | 03-Advanced | 01.FirstWorkflow | Yes | Yes | Uses no model |
 | 03-Advanced | 02.SequentialAgents | Yes | Yes | Yes, on 2026-12-28 |
 | 03-Advanced | 03.Hosting | Yes | Yes | Yes, on 2026-12-28 |
+| 03-Advanced | 04.ConcurrentAgents | Yes | Yes | Yes, on 2026-12-28 |
+| 03-Advanced | 05.Handoff | Yes | Yes | Yes, on 2026-12-28 |
+| 03-Advanced | 06.GroupChat | Yes | Yes | Yes, on 2026-12-28 |
+| 03-Advanced | 07.HumanApproval | Yes | Yes | Yes, on 2026-12-28 |
+| 03-Advanced | 08.Checkpoints | Yes | Yes | Uses no model |
 
 ## Next steps
 
-1. Write the next Advanced lessons: more orchestrations, human approval in a workflow, and checkpoints. The [learning path](docs/learning-path.md) lists them.
-2. Build the capstone, a support assistant, in `src/04-Capstone`.
-3. Choose a license. MIT is suggested.
+1. Build the capstone, a support assistant, in `src/04-Capstone`.
+2. Choose a license. MIT is suggested.
 
 ## Decisions
 

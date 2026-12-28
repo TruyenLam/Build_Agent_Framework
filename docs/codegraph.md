@@ -30,6 +30,11 @@ flowchart LR
         A1["01.FirstWorkflow"]
         A2["02.SequentialAgents"]
         A3["03.Hosting"]
+        A4["04.ConcurrentAgents"]
+        A5["05.Handoff"]
+        A6["06.GroupChat"]
+        A7["07.HumanApproval"]
+        A8["08.Checkpoints"]
     end
     Shared["Shared: ModelClient"]
     Packages["NuGet packages:<br/>Microsoft.Agents.AI<br/>Microsoft.Agents.AI.Workflows<br/>Microsoft.Extensions.AI.OpenAI"]
@@ -46,7 +51,7 @@ flowchart LR
     Tests -.-> L3
 ```
 
-No lesson uses another lesson. `03.AgentHarness` and `03.Hosting` each add one package of their own: `Microsoft.Agents.AI.Harness` and `Microsoft.Agents.AI.Hosting`. `01.FirstWorkflow` gets its packages through `Shared` but never calls a model.
+No lesson uses another lesson. `03.AgentHarness` and `03.Hosting` each add one package of their own: `Microsoft.Agents.AI.Harness` and `Microsoft.Agents.AI.Hosting`. `01.FirstWorkflow` and `08.Checkpoints` get their packages through `Shared` but never call a model.
 
 ## What happens when you run a lesson
 
@@ -90,6 +95,11 @@ sequenceDiagram
 | [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/Program.cs) | `WorkflowBuilder`, `Executor<TInput, TOutput>`, `WorkflowEvent` |
 | [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/Program.cs) | `AgentWorkflowBuilder`, `TurnToken`, `AgentResponseUpdateEvent` |
 | [03.Hosting](../src/03-Advanced/03.Hosting/Program.cs) | `AddChatClientAgent`, `AgentSessionStore`, `AgentSessionStoreKey` |
+| [04.ConcurrentAgents](../src/03-Advanced/04.ConcurrentAgents/Program.cs) | `BuildConcurrent`, `WorkflowOutputEvent` |
+| [05.Handoff](../src/03-Advanced/05.Handoff/Program.cs) | `CreateHandoffBuilderWith`, `WithHandoffs` |
+| [06.GroupChat](../src/03-Advanced/06.GroupChat/Program.cs) | `CreateGroupChatBuilderWith`, `RoundRobinGroupChatManager` |
+| [07.HumanApproval](../src/03-Advanced/07.HumanApproval/Program.cs) | `RequestPort`, `RequestInfoEvent`, `SendResponseAsync` |
+| [08.Checkpoints](../src/03-Advanced/08.Checkpoints/Program.cs) | `CheckpointManager`, `FileSystemJsonCheckpointStore`, `ResumeStreamingAsync` |
 
 ## Other files
 

@@ -204,7 +204,8 @@ public class LessonTests
     public async Task Hosting_keeps_conversations_apart()
     {
         await using FakeModelServer server = await FakeModelServer.StartAsync();
-        using Process process = StartLesson("03-Advanced/03.Hosting", server, "--urls", "http://127.0.0.1:0");
+        string folder = CopyLesson("03-Advanced/03.Hosting");
+        using Process process = StartLesson("03-Advanced/03.Hosting", folder, server, "--urls", "http://127.0.0.1:0");
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         try
         {
@@ -249,7 +250,7 @@ public class LessonTests
                 await process.WaitForExitAsync();
             }
 
-            Directory.Delete(process.StartInfo.WorkingDirectory, recursive: true);
+            Directory.Delete(folder, recursive: true);
         }
     }
 
@@ -271,6 +272,64 @@ public class LessonTests
         Assert.InRange(output.IndexOf("[Writer]", StringComparison.Ordinal), 0, output.IndexOf("[Reviewer]", StringComparison.Ordinal));
         Assert.Equal(2, server.Requests.Count);
         Assert.Contains("Fake answer", server.Requests.Last().ToJsonString());
+    }
+
+    [Fact]
+    public async Task ConcurrentAgents_asks_every_agent_the_same_question()
+    {
+        (string output, FakeModelServer server) = await RunAsync("03-Advanced/04.ConcurrentAgents");
+
+        Assert.All(["[Customer]", "[Accountant]", "[SafetyExpert]"], name => Assert.Contains(name, output));
+        Assert.Equal(3, server.Requests.Count);
+
+        // No agent sees the answer of another agent.
+        Assert.All(server.Requests, request => Assert.DoesNotContain("Fake answer", request.ToJsonString()));
+    }
+
+    [Fact]
+    public async Task Handoff_lets_the_right_colleague_answer()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "03-Advanced/05.Handoff",
+            script: [new ToolCall("handoff_to_1", "{}"), new ToolCall("handoff_to_2", "{}")]);
+
+        Assert.InRange(output.IndexOf("[Restaurant]", StringComparison.Ordinal), 0, output.IndexOf("[Housekeeping]", StringComparison.Ordinal));
+        Assert.DoesNotContain("[Reception]", output);
+        Assert.Equal(4, server.Requests.Count);
+    }
+
+    [Fact]
+    public async Task GroupChat_takes_turns_until_the_maximum()
+    {
+        (string output, FakeModelServer server) = await RunAsync("03-Advanced/06.GroupChat");
+
+        Assert.Equal(6, server.Requests.Count);
+        Assert.Equal(3, output.Split("[Writer]").Length - 1);
+        Assert.Equal(3, output.Split("[Critic]").Length - 1);
+    }
+
+    [Fact]
+    public async Task HumanApproval_goes_back_to_the_writer_until_the_person_accepts()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "03-Advanced/07.HumanApproval", input: $"Make it funnier.{Environment.NewLine}{Environment.NewLine}");
+
+        Assert.Equal(2, output.Split("Draft: ").Length - 1);
+        Assert.Contains("Published: Fake answer after 4 messages.", output);
+        Assert.Equal(2, server.Requests.Count);
+        Assert.Contains("Make it funnier.", server.Requests.Last().ToJsonString());
+    }
+
+    [Fact]
+    public async Task Checkpoints_continues_after_the_last_finished_step()
+    {
+        (string output, FakeModelServer server) = await RunAsync("03-Advanced/08.Checkpoints", runs: 2);
+
+        Assert.Contains("Run the program again", output);
+        Assert.Contains("Continue from the last checkpoint.", output);
+        Assert.All(["Pack is done", "Pay is done", "Ship is done"], step => Assert.Equal(2, output.Split(step).Length));
+        Assert.Contains("Order 1001: Pack Pay Ship", output);
+        Assert.Empty(server.Requests);
     }
 
     [Fact]
@@ -316,11 +375,31 @@ public class LessonTests
         Assert.All(lessons, lesson => Assert.Contains(lesson, text));
     }
 
+    /// <summary>Runs a lesson once, or several times in the same folder, and returns everything it printed.</summary>
     private static async Task<(string Output, FakeModelServer Server)> RunAsync(
-        string lesson, string input = "", params ToolCall?[] script)
+        string lesson, string input = "", int runs = 1, params ToolCall?[] script)
     {
         await using FakeModelServer server = await FakeModelServer.StartAsync(script);
-        using Process process = StartLesson(lesson, server);
+        string folder = CopyLesson(lesson);
+        string output = "";
+        try
+        {
+            for (int run = 0; run < runs; run++)
+            {
+                output += await RunOnceAsync(lesson, folder, server, input);
+            }
+
+            return (output, server);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static async Task<string> RunOnceAsync(string lesson, string folder, FakeModelServer server, string input)
+    {
+        using Process process = StartLesson(lesson, folder, server);
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         try
         {
@@ -330,7 +409,7 @@ public class LessonTests
             process.StandardInput.Close();
             await process.WaitForExitAsync(timeout.Token);
             Assert.True(process.ExitCode == 0, $"{lesson} exited with code {process.ExitCode}.\n{await output}\n{await errors}");
-            return (await output, server);
+            return await output;
         }
         finally
         {
@@ -339,27 +418,17 @@ public class LessonTests
                 process.Kill(entireProcessTree: true);
                 await process.WaitForExitAsync();
             }
-
-            Directory.Delete(process.StartInfo.WorkingDirectory, recursive: true);
         }
     }
 
-    private static Process StartLesson(string lesson, FakeModelServer server, params string[] arguments)
+    private static Process StartLesson(string lesson, string folder, FakeModelServer server, params string[] arguments)
     {
-        string build = Path.Combine(
-            Metadata("RepositoryRoot").Replace('\\', Path.DirectorySeparatorChar),
-            "src", lesson, "bin", Metadata("Configuration"), "net10.0");
-
-        // Run a copy, so that a test never reads or changes files that the learner's own runs have saved.
-        string copy = Directory.CreateTempSubdirectory("lesson-").FullName;
-        CopyDirectory(build, copy);
-
-        var start = new ProcessStartInfo("dotnet", [Path.Combine(copy, $"{Path.GetFileName(lesson)}.dll"), .. arguments])
+        var start = new ProcessStartInfo("dotnet", [Path.Combine(folder, $"{Path.GetFileName(lesson)}.dll"), .. arguments])
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            WorkingDirectory = copy,
+            WorkingDirectory = folder,
             Environment =
             {
                 ["AI_ENDPOINT"] = server.Endpoint,
@@ -371,6 +440,18 @@ public class LessonTests
         return Process.Start(start)!;
     }
 
+    /// <summary>Copies a lesson, so that a test never reads or changes files that the learner's own runs have saved.</summary>
+    private static string CopyLesson(string lesson)
+    {
+        string build = Path.Combine(
+            Metadata("RepositoryRoot").Replace('\\', Path.DirectorySeparatorChar),
+            "src", lesson, "bin", Metadata("Configuration"), "net10.0");
+
+        string copy = Directory.CreateTempSubdirectory("lesson-").FullName;
+        CopyDirectory(build, copy);
+        return copy;
+    }
+
     private static void CopyDirectory(string from, string to)
     {
         foreach (string file in Directory.GetFiles(from).Where(file => Path.GetFileName(file) != "memory.json"))
@@ -378,7 +459,7 @@ public class LessonTests
             File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
         }
 
-        foreach (string directory in Directory.GetDirectories(from))
+        foreach (string directory in Directory.GetDirectories(from).Where(directory => Path.GetFileName(directory) != "checkpoints"))
         {
             CopyDirectory(directory, Directory.CreateDirectory(Path.Combine(to, Path.GetFileName(directory))).FullName);
         }

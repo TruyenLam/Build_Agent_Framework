@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in eight weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in ten weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -134,18 +134,49 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 </details>
 
-## Week 8: a server and your own project
+## Week 8: a server and agents side by side
 
 - Do [03.Hosting](../src/03-Advanced/03.Hosting/README.md)
-- Answer: Why does the client send a conversation ID with each request?
+- Do [04.ConcurrentAgents](../src/03-Advanced/04.ConcurrentAgents/README.md)
 - Answer: What must you add before you put the agent online?
+- Answer: When can agents work at the same time?
+
+<details>
+<summary>Show the answers</summary>
+
+- Sign-in, a link between each conversation and its user, and a limit on the number of requests.
+- When no agent needs the answer of another agent.
+
+</details>
+
+## Week 9: agents that work together
+
+- Do [05.Handoff](../src/03-Advanced/05.Handoff/README.md)
+- Do [06.GroupChat](../src/03-Advanced/06.GroupChat/README.md)
+- Answer: Who answers the user after a handoff?
+- Answer: Why does a group chat need a maximum number of turns?
+
+<details>
+<summary>Show the answers</summary>
+
+- The agent that received the conversation, not the first agent.
+- The agents may never agree, and every turn costs time and money.
+
+</details>
+
+## Week 10: people, restarts and your own project
+
+- Do [07.HumanApproval](../src/03-Advanced/07.HumanApproval/README.md)
+- Do [08.Checkpoints](../src/03-Advanced/08.Checkpoints/README.md)
+- Answer: Where does a workflow wait for a person?
+- Answer: What happens to a step that was not finished when the program stopped?
 - Build a small project of your own, with at least one tool and one session
 
 <details>
 <summary>Show the answers</summary>
 
-- Each request stands alone. The ID tells the server which conversation to load.
-- Sign-in, a link between each conversation and its user, and a limit on the number of requests.
+- At a request port. It continues when your program sends the response.
+- It runs again from its beginning, so it must be safe to repeat.
 
 </details>
 

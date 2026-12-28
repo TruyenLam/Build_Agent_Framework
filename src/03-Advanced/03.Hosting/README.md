@@ -55,6 +55,6 @@ Add a second agent with other instructions, and give it its own endpoint. Add it
 
 ## Next
 
-This is the last lesson for now. See what comes next in the [learning path](../../../docs/learning-path.md).
+Next lesson: [Advanced, 04. Concurrent agents](../../03-Advanced/04.ConcurrentAgents/README.md)
 
 To read more: [Host your agent](https://learn.microsoft.com/en-us/agent-framework/get-started/hosting) and [self-hosting](https://learn.microsoft.com/en-us/agent-framework/hosting/self-hosting)

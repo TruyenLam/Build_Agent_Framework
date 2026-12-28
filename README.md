@@ -58,6 +58,11 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | [01. First workflow](src/03-Advanced/01.FirstWorkflow/README.md) | Connect steps in a fixed order |
 | [02. Sequential agents](src/03-Advanced/02.SequentialAgents/README.md) | Make two agents work together |
 | [03. Hosting](src/03-Advanced/03.Hosting/README.md) | Put an agent behind a web address |
+| [04. Concurrent agents](src/03-Advanced/04.ConcurrentAgents/README.md) | Ask several agents at the same time |
+| [05. Handoff](src/03-Advanced/05.Handoff/README.md) | Let an agent pass a question to a colleague |
+| [06. Group chat](src/03-Advanced/06.GroupChat/README.md) | Let agents discuss a text until it is good |
+| [07. Human approval in a workflow](src/03-Advanced/07.HumanApproval/README.md) | Wait for a person in the middle of a workflow |
+| [08. Checkpoints](src/03-Advanced/08.Checkpoints/README.md) | Continue a workflow after a stop |
 
 To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 

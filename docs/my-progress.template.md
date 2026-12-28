@@ -45,10 +45,23 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] 03-Advanced, 02.SequentialAgents
 - [ ] Answer the questions of week 7
 
-## Week 8: a server and your own project
+## Week 8: a server and agents side by side
 
 - [ ] 03-Advanced, 03.Hosting
+- [ ] 03-Advanced, 04.ConcurrentAgents
 - [ ] Answer the questions of week 8
+
+## Week 9: agents that work together
+
+- [ ] 03-Advanced, 05.Handoff
+- [ ] 03-Advanced, 06.GroupChat
+- [ ] Answer the questions of week 9
+
+## Week 10: people, restarts and your own project
+
+- [ ] 03-Advanced, 07.HumanApproval
+- [ ] 03-Advanced, 08.Checkpoints
+- [ ] Answer the questions of week 10
 - [ ] Build a small project of my own
 
 ## My notes

@@ -24,6 +24,11 @@
     <Project Path="src/03-Advanced/01.FirstWorkflow/01.FirstWorkflow.csproj" />
     <Project Path="src/03-Advanced/02.SequentialAgents/02.SequentialAgents.csproj" />
     <Project Path="src/03-Advanced/03.Hosting/03.Hosting.csproj" />
+    <Project Path="src/03-Advanced/04.ConcurrentAgents/04.ConcurrentAgents.csproj" />
+    <Project Path="src/03-Advanced/05.Handoff/05.Handoff.csproj" />
+    <Project Path="src/03-Advanced/06.GroupChat/06.GroupChat.csproj" />
+    <Project Path="src/03-Advanced/07.HumanApproval/07.HumanApproval.csproj" />
+    <Project Path="src/03-Advanced/08.Checkpoints/08.Checkpoints.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path="Directory.Build.props" />

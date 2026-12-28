@@ -25,7 +25,7 @@ Read [Program.cs](Program.cs) next to this page.
 
 ## How it works
 
-- `ModelClient.Create()` returns an `IChatClient`, the standard .NET interface for chat models. The helper is in `src/Shared`. It uses the OpenAI client, because Ollama and many other services offer the same API.
+- `ModelClient.Create()` returns an `IChatClient`, the standard .NET interface for chat models. The helper is in `src/Shared`. It uses the OpenAI client, because OpenRouter, Ollama and many other services offer the same API.
 - `GetResponseAsync` sends your prompt and returns the answer.
 
 Three things to remember about language models:

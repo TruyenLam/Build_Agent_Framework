@@ -71,6 +71,29 @@ public class LessonTests
         Assert.Contains("Fake answer", server.Requests.Last().ToJsonString());
     }
 
+    [Fact]
+    public void A_missing_key_gives_a_clear_message()
+    {
+        string? endpoint = Environment.GetEnvironmentVariable("AI_ENDPOINT");
+        string? key = Environment.GetEnvironmentVariable("AI_API_KEY");
+        try
+        {
+            Environment.SetEnvironmentVariable("AI_ENDPOINT", null);
+            Environment.SetEnvironmentVariable("AI_API_KEY", null);
+            var error = Assert.Throws<InvalidOperationException>(() => Shared.ModelClient.Create());
+            Assert.Contains("AI_API_KEY", error.Message);
+
+            // A model on this computer needs no key.
+            Environment.SetEnvironmentVariable("AI_ENDPOINT", "http://localhost:11434/v1");
+            Assert.NotNull(Shared.ModelClient.Create());
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("AI_ENDPOINT", endpoint);
+            Environment.SetEnvironmentVariable("AI_API_KEY", key);
+        }
+    }
+
     private static async Task<(string Output, FakeModelServer Server)> RunAsync(string lesson)
     {
         await using FakeModelServer server = await FakeModelServer.StartAsync();

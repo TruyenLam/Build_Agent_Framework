@@ -10,6 +10,7 @@
     <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Shared\Shared.csproj" />
     <!-- Build every lesson before the tests, without loading the lessons into the test process. -->
     <ProjectReference Include="..\..\src\0*\*\*.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>

@@ -6,21 +6,16 @@ This free, open-source course is for C# developers who are new to AI agents. You
 
 ## Quick start
 
-You need [Visual Studio 2026](https://visualstudio.microsoft.com/) and [Ollama](https://ollama.com/download). Ollama runs a language model on your own computer, so it is free and needs no account.
+You need [Visual Studio 2026](https://visualstudio.microsoft.com/) and an API key from [OpenRouter](https://openrouter.ai/), an online service that gives access to many AI models. OpenRouter charges for each request. To use a free model on your own computer instead, see [Ollama](docs/setup.md#use-ollama-for-free).
 
-1. In a terminal, download a model:
-
-   ```
-   ollama pull llama3.2
-   ```
-
+1. Create an API key and save it in the environment variable `AI_API_KEY`. The [setup guide](docs/setup.md) shows each step.
 2. In Visual Studio, choose **Clone a repository** and enter `https://github.com/TruyenLam/Build_Agent_Framework.git`.
 3. Open `AgentFrameworkLearning.slnx`.
 4. In Solution Explorer, right-click `01.TalkToAModel`, choose **Set as Startup Project**, and press **Ctrl+F5**.
 
 No Visual Studio? The lessons also run from the command line with the .NET 10 SDK. See [Setup](docs/setup.md#without-visual-studio).
 
-To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setup](docs/setup.md).
+To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setup](docs/setup.md#use-another-service).
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in eleven weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in fourteen weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -179,11 +179,10 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 </details>
 
-## Week 11: a complete program and your own project
+## Week 11: a complete program
 
 - Do [01.SupportAssistant](../src/04-Capstone/01.SupportAssistant/README.md)
 - Answer: Why does the refund tool check the rules, when an employee also approves the refund?
-- Build a small project of your own, with at least one tool and one session
 
 <details>
 <summary>Show the answer</summary>
@@ -192,7 +191,51 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 </details>
 
-Ideas for your project:
+## Week 12: databases
+
+- Do [01.Database](../src/05-Real-Systems/01.Database/README.md)
+- Do [02.DataAnalysis](../src/05-Real-Systems/02.DataAnalysis/README.md)
+- Answer: Why is "never delete anything" in the instructions not enough?
+- Answer: When do you choose DuckDB instead of SQLite?
+
+<details>
+<summary>Show the answers</summary>
+
+- A model can ignore its instructions. A database that is open only for reading cannot be changed.
+- For questions about many rows at once. SQLite is better for many small reads and changes.
+
+</details>
+
+## Week 13: tools and agents for other programs
+
+- Do [03.McpServer](../src/05-Real-Systems/03.McpServer/README.md)
+- Do [04.BackendApi](../src/05-Real-Systems/04.BackendApi/README.md)
+- Answer: What does an MCP server offer, and what does a backend API offer?
+- Answer: Why must the server find the name of the app itself?
+
+<details>
+<summary>Show the answers</summary>
+
+- An MCP server offers tools to AI programs. A backend API offers your agent to any program.
+- An app could send a wrong name and then read the conversations of another app.
+
+</details>
+
+## Week 14: one place for the key
+
+- Do [05.ModelProxy](../src/05-Real-Systems/05.ModelProxy/README.md)
+- Answer: What do you win when only the proxy knows the real key?
+
+<details>
+<summary>Show the answer</summary>
+
+- The key is in one place, and you can stop or limit each app without changing the key.
+
+</details>
+
+## Your own project
+
+Build a small project of your own, with at least one tool and one session. Some ideas:
 
 - A study helper that asks you questions and remembers which ones you got wrong.
 - An assistant that searches a list of products in your own C# code.

@@ -26,6 +26,12 @@ internal sealed class FakeModelServer : IAsyncDisposable
 
     public ConcurrentQueue<JsonNode> Requests { get; } = new();
 
+    /// <summary>The keys that came with the requests.</summary>
+    public ConcurrentQueue<string> Keys { get; } = new();
+
+    /// <summary>The number of tokens that each answer reports.</summary>
+    public int TokensPerAnswer { get; set; } = 15;
+
     public string Endpoint => $"{_app.Urls.First()}/v1";
 
     public static async Task<FakeModelServer> StartAsync(params ToolCall?[] script)
@@ -46,6 +52,7 @@ internal sealed class FakeModelServer : IAsyncDisposable
     private async Task CompleteAsync(HttpContext http)
     {
         JsonNode request = (await JsonNode.ParseAsync(http.Request.Body))!;
+        Keys.Enqueue(http.Request.Headers.Authorization.ToString());
         Requests.Enqueue(request);
 
         JsonObject message = request["tools"] is not null && _script.TryDequeue(out ToolCall? step)
@@ -66,6 +73,7 @@ internal sealed class FakeModelServer : IAsyncDisposable
                 [stream ? "delta" : "message"] = message,
                 ["finish_reason"] = finishReason,
             }),
+            ["usage"] = new JsonObject { ["prompt_tokens"] = 0, ["completion_tokens"] = TokensPerAnswer, ["total_tokens"] = TokensPerAnswer },
         };
 
         http.Response.ContentType = stream ? "text/event-stream" : "application/json";

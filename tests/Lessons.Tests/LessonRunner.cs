@@ -9,6 +9,11 @@ namespace Lessons.Tests;
 /// <summary>Runs a copy of a lesson, or of its sample answer, as a separate program.</summary>
 internal static class LessonRunner
 {
+    /// <summary>Two apps that may use the lessons with an API key.</summary>
+    public const string WebKey = "key-of-the-web-app";
+
+    public const string MobileKey = "key-of-the-mobile-app";
+
     /// <summary>Runs a lesson once, or several times in the same folder, and returns everything it printed.</summary>
     public static async Task<(string Output, FakeModelServer Server)> RunAsync(
         string lesson, string input = "", int runs = 1, params ToolCall?[] script)
@@ -32,10 +37,29 @@ internal static class LessonRunner
     }
 
     /// <summary>Starts a lesson that is a web server, and stops it after the test has used it.</summary>
-    public static async Task RunServerAsync(string lesson, Func<HttpClient, FakeModelServer, Task> test, params ToolCall?[] script)
+    public static Task RunServerAsync(string lesson, Func<HttpClient, FakeModelServer, Task> test, params ToolCall?[] script) =>
+        RunServerAsync(lesson, runs: 1, test, script);
+
+    /// <summary>Does the same several times in the same folder, as if the server restarts.</summary>
+    public static async Task RunServerAsync(string lesson, int runs, Func<HttpClient, FakeModelServer, Task> test, params ToolCall?[] script)
     {
         await using FakeModelServer server = await FakeModelServer.StartAsync(script);
         string folder = CopyLesson(lesson);
+        try
+        {
+            for (int run = 0; run < runs; run++)
+            {
+                await RunServerOnceAsync(lesson, folder, server, test);
+            }
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static async Task RunServerOnceAsync(string lesson, string folder, FakeModelServer server, Func<HttpClient, FakeModelServer, Task> test)
+    {
         using Process process = StartLesson(lesson, folder, server, "--urls", "http://127.0.0.1:0");
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         try
@@ -49,6 +73,9 @@ internal static class LessonRunner
             }
             while (!line.Contains(Marker));
 
+            // Keep reading, or the server stops when nobody takes its log.
+            _ = process.StandardOutput.ReadToEndAsync(timeout.Token);
+
             string address = line[(line.IndexOf(Marker, StringComparison.Ordinal) + Marker.Length)..];
             using var http = new HttpClient { BaseAddress = new Uri(address), Timeout = TimeSpan.FromSeconds(60) };
             await test(http, server);
@@ -60,8 +87,6 @@ internal static class LessonRunner
                 process.Kill(entireProcessTree: true);
                 await process.WaitForExitAsync();
             }
-
-            Directory.Delete(folder, recursive: true);
         }
     }
 
@@ -79,6 +104,16 @@ internal static class LessonRunner
     {
         using HttpResponseMessage response = await http.PostAsJsonAsync(path, request);
         return response.StatusCode;
+    }
+
+    /// <summary>Waits until something is true, for at most 30 seconds.</summary>
+    public static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        while (!condition())
+        {
+            await Task.Delay(50, timeout.Token);
+        }
     }
 
     private static async Task<string> RunOnceAsync(string lesson, string folder, FakeModelServer server, string input)
@@ -118,6 +153,7 @@ internal static class LessonRunner
                 ["AI_ENDPOINT"] = server.Endpoint,
                 ["AI_MODEL"] = "fake",
                 ["AI_API_KEY"] = "fake",
+                ["CLIENT_KEYS"] = $"web={WebKey};mobile={MobileKey}",
             },
         };
 

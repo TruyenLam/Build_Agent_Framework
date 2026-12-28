@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json.Nodes;
 using Lessons.Tests;
+using ModelContextProtocol.Client;
 using static Lessons.Tests.LessonRunner;
 
 namespace Answers.Tests;
@@ -310,6 +311,94 @@ public class AnswerTests
             await http.PostAsync("/chat", new { message = "Thank you.", conversationId = id });
         },
         new ToolCall("RefundOrder", """{"orderNumber":1001}"""), null, null);
+
+    [Fact]
+    public async Task Database_uses_one_fixed_query()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "05-Real-Systems/01.Database",
+            script:
+            [
+                new ToolCall("GetSales", """{"from":"2026-01-01","to":"2026-12-31","city":"hamburg"}"""),
+                new ToolCall("GetSales", """{"from":"2020-01-01","to":"2026-12-31"}"""),
+                new ToolCall("GetSales", """{"from":"2020-01-01","to":"2026-12-31","city":"x' OR '1'='1"}"""),
+                null, null, null,
+            ]);
+
+        JsonNode[] requests = [.. server.Requests];
+        Assert.Contains("[tool] GetSales(2026-01-01, 2026-12-31, hamburg)", output);
+        Assert.Contains("Gas bottle: 6 pieces, 54 euros", requests[1].ToJsonString());
+        Assert.Contains("Gas bottle: 16 pieces, 144 euros", requests[2].ToJsonString());
+        Assert.Contains("No sales were found.", requests[3].ToJsonString());
+    }
+
+    [Fact]
+    public async Task DataAnalysis_can_join_the_weather()
+    {
+        const string Query = "SELECT count(*) AS n, count(w.rain_mm) AS matched FROM sales s LEFT JOIN weather w ON w.day = s.sold_on AND w.city = s.city";
+        (_, FakeModelServer server) = await RunAsync(
+            "05-Real-Systems/02.DataAnalysis", script: [new ToolCall("RunQuery", $$"""{"sql":"{{Query}}"}"""), null]);
+
+        Assert.Contains("rain_mm", server.Requests.First().ToJsonString());
+        Assert.Contains("119524 | 119524", server.Requests.Last().ToJsonString());
+    }
+
+    [Fact]
+    public Task McpServer_offers_an_agent_as_a_tool() => RunServerAsync(
+        "05-Real-Systems/03.McpServer",
+        async (http, server) =>
+        {
+            await WaitUntilAsync(() => server.Requests.Count >= 1);
+            Assert.Contains("PackingAdvisor", server.Requests.First()["tools"]!.ToJsonString());
+
+            await using McpClient client = await McpClient.CreateAsync(
+                new HttpClientTransport(new HttpClientTransportOptions { Endpoint = new Uri(http.BaseAddress!, "/mcp") }));
+            await client.CallToolAsync("PackingAdvisor", new Dictionary<string, object?> { ["query"] = "One night in the snow." });
+            Assert.Contains("One night in the snow.", server.Requests.Last().ToJsonString());
+            Assert.Contains("packing list", server.Requests.Last().ToJsonString());
+        },
+        [null]);
+
+    [Fact]
+    public Task BackendApi_deletes_only_its_own_conversations() => RunServerAsync("05-Real-Systems/04.BackendApi", async (http, _) =>
+    {
+        http.DefaultRequestHeaders.Add("X-Api-Key", WebKey);
+        string id = (await http.PostAsync("/v1/chat", new { message = "Hi" }))["conversationId"]!.GetValue<string>();
+
+        http.DefaultRequestHeaders.Remove("X-Api-Key");
+        http.DefaultRequestHeaders.Add("X-Api-Key", MobileKey);
+        Assert.Equal(HttpStatusCode.NotFound, await DeleteAsync());
+
+        http.DefaultRequestHeaders.Remove("X-Api-Key");
+        http.DefaultRequestHeaders.Add("X-Api-Key", WebKey);
+        Assert.Equal(HttpStatusCode.NoContent, await DeleteAsync());
+        Assert.Equal(HttpStatusCode.NotFound, await DeleteAsync());
+        Assert.Equal(HttpStatusCode.NotFound, await http.PostForStatusAsync("/v1/chat", new { message = "Hi", conversationId = id }));
+
+        async Task<HttpStatusCode> DeleteAsync()
+        {
+            using HttpResponseMessage response = await http.DeleteAsync($"/v1/conversations/{id}");
+            return response.StatusCode;
+        }
+    });
+
+    [Fact]
+    public async Task ModelProxy_remembers_the_used_tokens_after_a_restart()
+    {
+        object request = new { model = "fake", messages = new[] { new { role = "user", content = "Hi" } } };
+        await RunServerAsync(
+            "05-Real-Systems/05.ModelProxy",
+            runs: 2,
+            test: async (http, server) =>
+            {
+                http.DefaultRequestHeaders.Authorization = new("Bearer", WebKey);
+                bool firstRun = server.Requests.IsEmpty;
+                server.TokensPerAnswer = 50_000;
+                Assert.Equal(
+                    firstRun ? HttpStatusCode.OK : HttpStatusCode.TooManyRequests,
+                    await http.PostForStatusAsync("/v1/chat/completions", request));
+            });
+    }
 
     [Fact]
     public void Every_lesson_has_a_sample_answer()

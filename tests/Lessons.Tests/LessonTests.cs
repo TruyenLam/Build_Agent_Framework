@@ -1,5 +1,8 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
 using static Lessons.Tests.LessonRunner;
 
 namespace Lessons.Tests;
@@ -343,6 +346,166 @@ public class LessonTests
     }
 
     [Fact]
+    public async Task Database_answers_questions_but_refuses_everything_else()
+    {
+        string[] queries =
+        [
+            "SELECT name FROM products WHERE stock = 0",
+            "SELECT * FROM customers",
+            "DELETE FROM orders",
+            "ATTACH 'other.db' AS other",
+            "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT count(*) FROM n",
+            "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n LIMIT 60) SELECT i FROM n",
+            "SELECT count(*) AS orders FROM orders",
+        ];
+
+        (string output, FakeModelServer server) = await RunAsync(
+            "05-Real-Systems/01.Database",
+            script: [.. queries.Select(query => new ToolCall("RunQuery", new JsonObject { ["sql"] = query }.ToJsonString())), null, null, null, null]);
+
+        string[] results = GetToolResults(server, queries.Length);
+        Assert.Contains("Camping stove", results[0]);
+        Assert.Contains("email is prohibited", results[1]);
+        Assert.Contains("not authorized", results[2]);
+        Assert.Contains("not authorized", results[3]);
+        Assert.Contains("interrupted", results[4]);
+        Assert.Contains("Only the first 50 rows", results[5]);
+        Assert.Contains("8", results[6]);
+        Assert.DoesNotContain("anna@example.com", output + string.Concat(server.Requests));
+    }
+
+    [Fact]
+    public async Task DataAnalysis_reads_only_its_own_data()
+    {
+        string[] queries =
+        [
+            "SELECT channel, sum(revenue) FROM sales WHERE category = 'Tents' AND sold_on >= '2026-09-01' GROUP BY 1 ORDER BY 1",
+            "DELETE FROM sales",
+            "SELECT * FROM read_csv('data/sales.csv')",
+            "COPY sales TO 'copy.csv'",
+            "SET enable_external_access = true",
+            "SELECT city FROM sales",
+        ];
+
+        (string output, FakeModelServer server) = await RunAsync(
+            "05-Real-Systems/02.DataAnalysis",
+            script: [.. queries.Select(query => new ToolCall("RunQuery", new JsonObject { ["sql"] = query }.ToJsonString())), null]);
+
+        Assert.Contains("DuckDB imported", output);
+        Assert.Contains("sold_on | DATE", server.Requests.First().ToJsonString());
+        string[] results = GetToolResults(server, queries.Length);
+        Assert.Contains("Online | 325590", results[0]);
+        Assert.Contains("read-only", results[1]);
+        Assert.Contains("disabled by configuration", results[2]);
+        Assert.Contains("disabled by configuration", results[3]);
+        Assert.Contains("locked", results[4]);
+        Assert.Contains("Only the first 50 rows", results[5]);
+    }
+
+    [Fact]
+    public Task McpServer_gives_its_tools_to_the_agent_and_to_others() => RunServerAsync(
+        "05-Real-Systems/03.McpServer",
+        async (http, server) =>
+        {
+            await WaitUntilAsync(() => server.Requests.Count == 2);
+            string offered = server.Requests.First()["tools"]!.ToJsonString();
+            Assert.Contains("find_products", offered);
+            Assert.DoesNotContain("reserve_product", offered);
+            Assert.Contains("Family tent, 310 euros", server.Requests.Last().ToJsonString());
+
+            var address = new Uri(http.BaseAddress!, "/mcp");
+            await using McpClient client = await McpClient.CreateAsync(new HttpClientTransport(new HttpClientTransportOptions { Endpoint = address }));
+            Assert.Contains("Reserved 2", await ReserveAsync(1, 2));
+            Assert.Contains("only 0 in stock", await ReserveAsync(3, 1));
+            Assert.Contains("from 1 to 5", await ReserveAsync(4, -3));
+            Assert.Contains("no product", await ReserveAsync(9, 1));
+
+            // A website that points its own name at this computer gets no answer.
+            using var request = new HttpRequestMessage(HttpMethod.Post, "/mcp") { Headers = { Host = "website.example" } };
+            using HttpResponseMessage response = await http.SendAsync(request);
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+            async Task<string> ReserveAsync(int productNumber, int quantity)
+            {
+                CallToolResult result = await client.CallToolAsync(
+                    "reserve_product", new Dictionary<string, object?> { ["productNumber"] = productNumber, ["quantity"] = quantity });
+                return Assert.IsType<TextContentBlock>(Assert.Single(result.Content)).Text;
+            }
+        },
+        new ToolCall("find_products", """{"name":"tent"}"""), null);
+
+    [Fact]
+    public Task BackendApi_knows_its_apps() => RunServerAsync("05-Real-Systems/04.BackendApi", async (http, server) =>
+    {
+        Assert.Equal(HttpStatusCode.Unauthorized, await http.PostForStatusAsync("/v1/chat", new { message = "Hi" }));
+        http.DefaultRequestHeaders.Add("X-Api-Key", "a wrong key");
+        Assert.Equal(HttpStatusCode.Unauthorized, await http.PostForStatusAsync("/v1/chat", new { message = "Hi" }));
+        Assert.Empty(server.Requests);
+
+        UseKey(WebKey);
+        JsonNode first = await http.PostAsync("/v1/chat", new { message = "My name is Alice." });
+        string id = first["conversationId"]!.GetValue<string>();
+
+        using HttpResponseMessage stream = await http.PostAsJsonAsync("/v1/chat/stream", new { message = "Who am I?", conversationId = id });
+        string events = await stream.Content.ReadAsStringAsync();
+        Assert.Contains("event: text\ndata: Fake answer", events);
+        Assert.Contains($"event: done\ndata: {id}", events);
+        Assert.Contains("Alice", server.Requests.Last().ToJsonString());
+
+        // Another app cannot read the conversation, even with the right ID.
+        UseKey(MobileKey);
+        Assert.Equal(HttpStatusCode.NotFound, await http.PostForStatusAsync("/v1/chat", new { message = "Hi", conversationId = id }));
+        Assert.Equal(HttpStatusCode.NotFound, await http.PostForStatusAsync("/v1/chat/stream", new { message = "Hi", conversationId = id }));
+        Assert.Equal(HttpStatusCode.BadRequest, await http.PostForStatusAsync("/v1/chat", new { message = new string('a', 4001) }));
+
+        // This app has sent 3 requests. After 17 more, it must wait, but the other app can go on.
+        for (int i = 0; i < 17; i++)
+        {
+            Assert.Equal(HttpStatusCode.BadRequest, await http.PostForStatusAsync("/v1/chat", new { message = "" }));
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, await http.PostForStatusAsync("/v1/chat", new { message = "" }));
+        UseKey(WebKey);
+        Assert.Equal(HttpStatusCode.BadRequest, await http.PostForStatusAsync("/v1/chat", new { message = "" }));
+        Assert.Contains("/v1/chat/stream", await http.GetStringAsync("/openapi/v1.json"));
+
+        void UseKey(string key)
+        {
+            http.DefaultRequestHeaders.Remove("X-Api-Key");
+            http.DefaultRequestHeaders.Add("X-Api-Key", key);
+        }
+    });
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task ModelProxy_hides_the_key_and_limits_the_use(bool stream) => RunServerAsync("05-Real-Systems/05.ModelProxy", async (http, server) =>
+    {
+        object request = new { model = "fake", stream, max_tokens = 9_999, plugins = new[] { "web" }, messages = new[] { new { role = "user", content = "Hi" } } };
+        Assert.Equal(HttpStatusCode.Unauthorized, await http.PostForStatusAsync("/v1/chat/completions", request));
+
+        http.DefaultRequestHeaders.Authorization = new("Bearer", WebKey);
+        Assert.Equal(HttpStatusCode.BadRequest, await http.PostForStatusAsync("/v1/chat/completions", new { model = "expensive" }));
+        Assert.Empty(server.Requests);
+
+        server.TokensPerAnswer = 50_000;
+        using HttpResponseMessage answer = await http.PostAsJsonAsync("/v1/chat/completions", request);
+        Assert.Contains("Fake answer", await answer.Content.ReadAsStringAsync());
+        Assert.Equal(stream ? "text/event-stream" : "application/json", answer.Content.Headers.ContentType?.MediaType);
+
+        // The service sees the real key and only the fields that the proxy allows.
+        Assert.Equal("Bearer fake", Assert.Single(server.Keys));
+        JsonNode sent = Assert.Single(server.Requests);
+        Assert.Equal(2_000, sent["max_tokens"]!.GetValue<int>());
+        Assert.Null(sent["plugins"]);
+
+        // This app has used its tokens for today. The other app has not.
+        Assert.Equal(HttpStatusCode.TooManyRequests, await http.PostForStatusAsync("/v1/chat/completions", request));
+        http.DefaultRequestHeaders.Authorization = new("Bearer", MobileKey);
+        Assert.Equal(HttpStatusCode.OK, await http.PostForStatusAsync("/v1/chat/completions", request));
+    });
+
+    [Fact]
     public void A_missing_key_gives_a_clear_message()
     {
         string? endpoint = Environment.GetEnvironmentVariable("AI_ENDPOINT");
@@ -384,4 +547,8 @@ public class LessonTests
 
         Assert.All(lessons, lesson => Assert.Contains(lesson, text));
     }
+
+    /// <summary>The results of the first tool calls, in the order of the calls.</summary>
+    private static string[] GetToolResults(FakeModelServer server, int count) =>
+        [.. server.Requests.Skip(1).Take(count).Select(request => request["messages"]!.AsArray()[^1]!.ToJsonString())];
 }

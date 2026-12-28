@@ -33,6 +33,11 @@ A sample answer shows one good way and not the only one. If yours works and you 
 | 03-Advanced | [07.HumanApproval](03-Advanced/07.HumanApproval/README.md) |
 | 03-Advanced | [08.Checkpoints](03-Advanced/08.Checkpoints/README.md) |
 | 04-Capstone | [01.SupportAssistant](04-Capstone/01.SupportAssistant/README.md) |
+| 05-Real-Systems | [01.Database](05-Real-Systems/01.Database/README.md) |
+| 05-Real-Systems | [02.DataAnalysis](05-Real-Systems/02.DataAnalysis/README.md) |
+| 05-Real-Systems | [03.McpServer](05-Real-Systems/03.McpServer/README.md) |
+| 05-Real-Systems | [04.BackendApi](05-Real-Systems/04.BackendApi/README.md) |
+| 05-Real-Systems | [05.ModelProxy](05-Real-Systems/05.ModelProxy/README.md) |
 
 ## Run an answer
 

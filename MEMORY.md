@@ -39,12 +39,19 @@ Last updated: 2026-12-28
 | 03-Advanced | 07.HumanApproval | Yes | Yes | Yes, on 2026-12-28 |
 | 03-Advanced | 08.Checkpoints | Yes | Yes | Uses no model |
 | 04-Capstone | 01.SupportAssistant | Yes | Yes | Yes, on 2026-12-28 |
+| 05-Real-Systems | 01.Database | Yes | Yes | Yes, on 2026-12-28 |
+| 05-Real-Systems | 02.DataAnalysis | Yes | Yes | Yes, on 2026-12-28 |
+| 05-Real-Systems | 03.McpServer | Yes | Yes | Yes, on 2026-12-28 |
+| 05-Real-Systems | 04.BackendApi | Yes | Yes | Yes, on 2026-12-28 |
+| 05-Real-Systems | 05.ModelProxy | Yes | Yes | Yes, on 2026-12-28 |
 
 Every lesson also has a sample answer in [answers/](answers/README.md). All of them pass with the fake model. Those that use a model were also run once with the default model on 2026-12-28.
 
 ## Next steps
 
-1. Improve the lessons with what learners find difficult.
+1. Build the application AgentNetCore: the backend is C# and uses everything from the course, and the user interface is [assistant-ui](https://www.assistant-ui.com/) (TypeScript). Only this application needs Node.js.
+2. Build an advanced application that simulates a company. Each department is an agent, a central agent coordinates them, and the agents can talk to each other.
+3. Improve the lessons with what learners find difficult.
 
 ## Decisions
 
@@ -75,6 +82,8 @@ Every lesson also has a sample answer in [answers/](answers/README.md). All of t
 - An agent without a tool may still claim that it did something, such as book a table. Say in the instructions what it cannot do.
 - After a refused tool call, give the model a reason, or it may ask again and again.
 - Tests run a copy of each lesson, so they never change the files of a learner. A test can give the fake model a script of tool calls.
+- SQLite reads a file outside the database with `ATTACH`, and DuckDB with functions such as `read_csv`. Read-only mode does not stop that, so `SafeDatabase` and `SalesData` have extra limits.
+- The test helper gives every lesson `CLIENT_KEYS` with two known keys. Without it, the servers print a new key at each start.
 - OpenRouter can send a request to different companies. Not all of them support structured output.
 
 ## How to add a lesson

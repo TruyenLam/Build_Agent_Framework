@@ -3,12 +3,16 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
+    <PackageVersion Include="DuckDB.NET.Data.Full" Version="2.0.1" />
     <PackageVersion Include="Microsoft.Agents.AI" Version="1.29.0" />
     <PackageVersion Include="Microsoft.Agents.AI.Harness" Version="1.29.0" />
     <PackageVersion Include="Microsoft.Agents.AI.Hosting" Version="1.29.0-preview.261207.1" />
     <PackageVersion Include="Microsoft.Agents.AI.Workflows" Version="1.29.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
     <!-- The hosting package asks for 11.0.0, which has a known security problem. -->
     <PackageVersion Include="System.Text.Json" Version="11.0.1" />
     <PackageVersion Include="xunit" Version="2.9.3" />

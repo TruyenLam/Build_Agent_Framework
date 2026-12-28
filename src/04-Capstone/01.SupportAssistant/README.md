@@ -65,6 +65,8 @@ Try it first. If you are stuck, there are [hints and sample answers](../../../an
 
 ## Next
 
-You have finished the course. Build something of your own. The [study plan](../../../docs/study-plan.md) has some ideas.
+You now know the framework. The last level connects agents to databases and other programs.
+
+Next lesson: [Real systems, 01. Database](../../05-Real-Systems/01.Database/README.md)
 
 To read more: [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/)

@@ -30,4 +30,11 @@
     <Project Path="04-Capstone/01.SupportAssistant/01.SupportAssistant.csproj" />
     <Project Path="04-Capstone/02.SupportAssistantOnline/02.SupportAssistantOnline.csproj" />
   </Folder>
+  <Folder Name="/05-Real-Systems/">
+    <Project Path="05-Real-Systems/01.Database/01.Database.csproj" />
+    <Project Path="05-Real-Systems/02.DataAnalysis/02.DataAnalysis.csproj" />
+    <Project Path="05-Real-Systems/03.McpServer/03.McpServer.csproj" />
+    <Project Path="05-Real-Systems/04.BackendApi/04.BackendApi.csproj" />
+    <Project Path="05-Real-Systems/05.ModelProxy/05.ModelProxy.csproj" />
+  </Folder>
 </Solution>

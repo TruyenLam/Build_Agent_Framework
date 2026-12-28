@@ -1,0 +1,19 @@
+@address = http://localhost:5083
+@key = <paste the key from the window of the server here>
+
+### 1. Ask a question. Copy the conversationId from the answer.
+POST {{address}}/v1/chat
+X-Api-Key: {{key}}
+Content-Type: application/json
+
+{ "message": "My name is Alice and I love hiking." }
+
+### 2. Continue the conversation, and get the answer piece by piece. Paste the conversationId first.
+POST {{address}}/v1/chat/stream
+X-Api-Key: {{key}}
+Content-Type: application/json
+
+{ "message": "What do you remember about me?", "conversationId": "<paste it here>" }
+
+### 3. Read the description of the API.
+GET {{address}}/openapi/v1.json

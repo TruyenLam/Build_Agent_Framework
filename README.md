@@ -70,6 +70,16 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 |---|---|
 | [01. Support assistant](src/04-Capstone/01.SupportAssistant/README.md) | Combine tools, memory, documents, approval and two agents |
 
+## Real systems: data and other programs
+
+| Lesson | What you learn |
+|---|---|
+| [01. Database](src/05-Real-Systems/01.Database/README.md) | Let an agent answer questions from SQLite, safely |
+| [02. Data analysis](src/05-Real-Systems/02.DataAnalysis/README.md) | Find the reason for a change in a large table with DuckDB |
+| [03. MCP server](src/05-Real-Systems/03.McpServer/README.md) | Offer your tools to every AI program |
+| [04. Backend API](src/05-Real-Systems/04.BackendApi/README.md) | Offer your agent to websites, apps and other platforms |
+| [05. Model proxy](src/05-Real-Systems/05.ModelProxy/README.md) | Keep the API key in one place and limit its use |
+
 To study step by step and keep track of where you are, follow the [study plan](docs/study-plan.md).
 
 For AI terms you do not know, see the [glossary](docs/glossary.md).

@@ -39,6 +39,13 @@ flowchart LR
     subgraph L4["04-Capstone"]
         C1["01.SupportAssistant"]
     end
+    subgraph L5["05-Real-Systems"]
+        R1["01.Database"]
+        R2["02.DataAnalysis"]
+        R3["03.McpServer"]
+        R4["04.BackendApi"]
+        R5["05.ModelProxy"]
+    end
     Shared["Shared: ModelClient"]
     Packages["NuGet packages:<br/>Microsoft.Agents.AI<br/>Microsoft.Agents.AI.Workflows<br/>Microsoft.Extensions.AI.OpenAI"]
     Tests["Lessons.Tests"]
@@ -48,15 +55,17 @@ flowchart LR
     L2 --> Shared
     L3 --> Shared
     L4 --> Shared
+    L5 --> Shared
     Shared --> Packages
     Tests -. "runs each lesson" .-> L0
     Tests -.-> L1
     Tests -.-> L2
     Tests -.-> L3
     Tests -.-> L4
+    Tests -.-> L5
 ```
 
-No lesson uses another lesson. `03.AgentHarness` and `03.Hosting` each add one package of their own: `Microsoft.Agents.AI.Harness` and `Microsoft.Agents.AI.Hosting`. `01.FirstWorkflow` and `08.Checkpoints` get their packages through `Shared` but never call a model.
+No lesson uses another lesson. In `05-Real-Systems`, each lesson except the last adds a package for its own subject, and `05.ModelProxy` calls the model service directly, without `Shared`. `03.AgentHarness` and `03.Hosting` each add one package of their own: `Microsoft.Agents.AI.Harness` and `Microsoft.Agents.AI.Hosting`. `01.FirstWorkflow` and `08.Checkpoints` get their packages through `Shared` but never call a model.
 
 ## What happens when you run a lesson
 
@@ -106,6 +115,11 @@ sequenceDiagram
 | [07.HumanApproval](../src/03-Advanced/07.HumanApproval/Program.cs) | `RequestPort`, `RequestInfoEvent`, `SendResponseAsync` |
 | [08.Checkpoints](../src/03-Advanced/08.Checkpoints/Program.cs) | `CheckpointManager`, `FileSystemJsonCheckpointStore`, `ResumeStreamingAsync` |
 | [01.SupportAssistant](../src/04-Capstone/01.SupportAssistant/Program.cs) | Tools, approval, documents, memory, a saved session and structured output together |
+| [01.Database](../src/05-Real-Systems/01.Database/Program.cs) | `SqliteConnection`, `sqlite3_set_authorizer` |
+| [02.DataAnalysis](../src/05-Real-Systems/02.DataAnalysis/Program.cs) | `DuckDBConnection`, `read_csv`, `SUMMARIZE` |
+| [03.McpServer](../src/05-Real-Systems/03.McpServer/Program.cs) | `AddMcpServer`, `MapMcp`, `McpClient` |
+| [04.BackendApi](../src/05-Real-Systems/04.BackendApi/Program.cs) | `AuthenticationHandler`, `AddRateLimiter`, `ServerSentEvents`, `AddOpenApi` |
+| [05.ModelProxy](../src/05-Real-Systems/05.ModelProxy/Program.cs) | `HttpClient`, `ResponseHeadersRead` |
 
 ## Other files
 

@@ -63,10 +63,30 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] 03-Advanced, 08.Checkpoints
 - [ ] Answer the questions of week 10
 
-## Week 11: a complete program and your own project
+## Week 11: a complete program
 
 - [ ] 04-Capstone, 01.SupportAssistant
 - [ ] Answer the question of week 11
+
+## Week 12: databases
+
+- [ ] 05-Real-Systems, 01.Database
+- [ ] 05-Real-Systems, 02.DataAnalysis
+- [ ] Answer the questions of week 12
+
+## Week 13: tools and agents for other programs
+
+- [ ] 05-Real-Systems, 03.McpServer
+- [ ] 05-Real-Systems, 04.BackendApi
+- [ ] Answer the questions of week 13
+
+## Week 14: one place for the key
+
+- [ ] 05-Real-Systems, 05.ModelProxy
+- [ ] Answer the question of week 14
+
+## My own project
+
 - [ ] Build a small project of my own
 
 ## My notes

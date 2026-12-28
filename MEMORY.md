@@ -18,7 +18,7 @@ Last updated: 2026-12-28
 
 | Level | Lesson | Written | Passes with the fake model | Checked with a real model |
 |---|---|---|---|---|
-| 00-Start-Here | 01.TalkToAModel | Yes | Yes | Not yet |
+| 00-Start-Here | 01.TalkToAModel | Yes | Yes | Yes, on 2026-12-28 |
 | 01-Basics | 01.FirstAgent | Yes | Yes | Not yet |
 | 01-Basics | 02.Tools | Yes | Yes | Not yet |
 | 01-Basics | 03.Conversations | Yes | Yes | Not yet |
@@ -28,7 +28,7 @@ Last updated: 2026-12-28
 
 ## Next steps
 
-1. Run every lesson with the default model on OpenRouter, and open the solution in Visual Studio 2026.
+1. Run the other lessons with the default model on OpenRouter. The solution opens and runs in Visual Studio 2026.
 2. Choose a license. MIT is suggested.
 3. Write the next Intermediate lessons: long-term memory, then answers from your own documents (RAG).
 4. Continue with the planned lessons in the [learning path](docs/learning-path.md).

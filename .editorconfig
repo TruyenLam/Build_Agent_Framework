@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# CodeRush suggests ConfigureAwait(false) after every await. The lessons are console programs and do not need it.
+dotnet_diagnostic.CRR0029.severity = none

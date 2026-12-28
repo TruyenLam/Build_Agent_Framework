@@ -52,6 +52,7 @@ Last updated: 2026-12-28
 ## Things to know
 
 - Give each tool a name, as in `AIFunctionFactory.Create(GetWeather, name: nameof(GetWeather))`. Without it, a method inside `Program.cs` reaches the model with a generated name such as `_Main_g_GetWeather_0_0`.
+- `.editorconfig` hides the CodeRush notice CRR0029, which asks for `ConfigureAwait(false)`. Console programs do not need it.
 - All package versions are in `Directory.Packages.props`.
 - OpenRouter can send a request to different companies. Not all of them support structured output.
 

@@ -8,8 +8,10 @@ AIAgent agent = ModelClient.Create().AsHarnessAgent(new HarnessAgentOptions
     Name = "PlannerAgent",
     ChatOptions = new ChatOptions
     {
-        Instructions = "You help to plan events. Use at most three to-do items. " +
-            "Do not ask questions. Make reasonable choices yourself, and keep your answers brief.",
+        // Without the last sentence, a model may claim that it booked a table or bought the food.
+        Instructions = "You help to plan meals. Use at most three to-do items. " +
+            "Do not ask questions. Make reasonable choices yourself, and keep your answers brief. " +
+            "You can only write text. You cannot book, buy or send anything, so never say that you did.",
     },
 
     AgentModeProviderOptions = new AgentModeProviderOptions
@@ -36,7 +38,7 @@ TodoProvider todos = agent.GetService<TodoProvider>()!;
 AgentSession session = await agent.CreateSessionAsync();
 
 Console.WriteLine("--- Plan ---");
-Console.WriteLine(await agent.RunAsync("Plan a birthday dinner for six people. Put the steps on your to-do list.", session));
+Console.WriteLine(await agent.RunAsync("Write a birthday menu for six people, with a shopping list. Put the steps on your to-do list.", session));
 await PrintTodosAsync();
 
 Console.Write("Press Enter to accept the plan, or type anything else to stop: ");

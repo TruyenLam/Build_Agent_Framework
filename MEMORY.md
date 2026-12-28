@@ -19,23 +19,26 @@ Last updated: 2026-12-28
 | Level | Lesson | Written | Passes with the fake model | Checked with a real model |
 |---|---|---|---|---|
 | 00-Start-Here | 01.TalkToAModel | Yes | Yes | Yes, on 2026-12-28 |
-| 01-Basics | 01.FirstAgent | Yes | Yes | Not yet |
-| 01-Basics | 02.Tools | Yes | Yes | Not yet |
-| 01-Basics | 03.Conversations | Yes | Yes | Not yet |
-| 02-Intermediate | 01.StructuredOutput | Yes | Yes | Not yet |
-| 02-Intermediate | 02.Memory | Yes | Yes | Not yet |
-| 02-Intermediate | 03.AgentHarness | Yes | Yes | Not yet |
+| 01-Basics | 01.FirstAgent | Yes | Yes | Yes, on 2026-12-28 |
+| 01-Basics | 02.Tools | Yes | Yes | Yes, on 2026-12-28 |
+| 01-Basics | 03.Conversations | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 01.StructuredOutput | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 02.Memory | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 03.AgentHarness | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 04.Rag | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 05.Middleware | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 06.AgentSkills | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 07.ToolApproval | Yes | Yes | Yes, on 2026-12-28 |
+| 02-Intermediate | 08.BackgroundAgents | Yes | Yes | Yes, on 2026-12-28 |
 | 03-Advanced | 01.FirstWorkflow | Yes | Yes | Uses no model |
-| 03-Advanced | 02.SequentialAgents | Yes | Yes | Not yet |
-| 03-Advanced | 03.Hosting | Yes | Yes | Not yet |
+| 03-Advanced | 02.SequentialAgents | Yes | Yes | Yes, on 2026-12-28 |
+| 03-Advanced | 03.Hosting | Yes | Yes | Yes, on 2026-12-28 |
 
 ## Next steps
 
-1. Run the other lessons with the default model on OpenRouter. The solution opens and runs in Visual Studio 2026.
-2. Choose a license. MIT is suggested.
-3. Write the next Intermediate lessons: answers from your own documents (RAG), middleware, Agent Skills, security and background agents.
-4. Write the next Advanced lessons: more orchestrations, human approval and checkpoints. The [learning path](docs/learning-path.md) lists them all.
-5. Build the capstone, a support assistant, in `src/04-Capstone`.
+1. Write the next Advanced lessons: more orchestrations, human approval in a workflow, and checkpoints. The [learning path](docs/learning-path.md) lists them.
+2. Build the capstone, a support assistant, in `src/04-Capstone`.
+3. Choose a license. MIT is suggested.
 
 ## Decisions
 
@@ -51,6 +54,7 @@ Last updated: 2026-12-28
 | Visual Studio 2026 comes first in the instructions, and the command line second | It is the main editor for this project |
 | Each learner keeps their progress in `my-progress.md`, which Git ignores | Progress stays private and never conflicts with updates |
 | Tests use a fake model | They are free and need no key |
+| Run each new or changed lesson once with the default model before it is done | Real answers show problems that the fake model hides |
 
 ## Things to know
 
@@ -58,8 +62,10 @@ Last updated: 2026-12-28
 - `.editorconfig` hides the CodeRush notice CRR0029, which asks for `ConfigureAwait(false)`. Console programs do not need it.
 - All package versions are in `Directory.Packages.props`.
 - `Microsoft.Agents.AI.Hosting` exists only as a preview. It asks for `System.Text.Json` 11.0.0, which has a known security problem, so `03.Hosting` uses 11.0.1.
-- Some types are experimental and give the error `MAAI001`. Avoid them if you can. If a lesson needs one, turn the error off in the project file of that lesson only, and say so on its page. `03.Hosting` does this for the session store.
+- Some types are experimental and give the error `MAAI001`. Avoid them if you can. If a lesson needs one, turn the error off in the project file of that lesson only, and say so on its page. `03.Hosting` does this for the session store and `08.BackgroundAgents` for the background agents.
 - In the harness, the default plan mode asks the agent to write a memory file. `03.AgentHarness` has its own mode texts, because file memory is off there.
+- An agent without a tool may still claim that it did something, such as book a table. Say in the instructions what it cannot do.
+- After a refused tool call, give the model a reason, or it may ask again and again.
 - Tests run a copy of each lesson, so they never change the files of a learner. A test can give the fake model a script of tool calls.
 - OpenRouter can send a request to different companies. Not all of them support structured output.
 

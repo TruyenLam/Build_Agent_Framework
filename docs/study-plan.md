@@ -1,6 +1,6 @@
 # Study plan
 
-This plan takes you through the lessons in five weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
+This plan takes you through the lessons in eight weeks, with two short sessions a week. Go faster or slower if you like. The order matters more than the speed.
 
 ## Before you start
 
@@ -74,34 +74,78 @@ The exercises ask you to change the lesson code. Make a branch for that, so that
 
 </details>
 
-## Week 4: longer tasks and workflows
+## Week 4: longer tasks and your own documents
 
 - Do [03.AgentHarness](../src/02-Intermediate/03.AgentHarness/README.md)
-- Do [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/README.md)
+- Do [04.Rag](../src/02-Intermediate/04.Rag/README.md)
 - Answer: Who switches the agent from plan mode to execute mode in the lesson, and why?
-- Answer: When is a workflow a better choice than an agent?
+- Answer: How does the model know the rules of a shop that does not exist?
 
 <details>
 <summary>Show the answers</summary>
 
 - Your program does, after you accept the plan. This way the agent cannot switch by itself.
-- When you know the steps, and their order, in advance.
+- Your program searches the documents and sends the text it finds together with the question.
 
 </details>
 
-## Week 5: several agents, a server and your own project
+## Week 5: checks and skills
 
+- Do [05.Middleware](../src/02-Intermediate/05.Middleware/README.md)
+- Do [06.AgentSkills](../src/02-Intermediate/06.AgentSkills/README.md)
+- Answer: Why is a rule in middleware stronger than a rule in the instructions?
+- Answer: What does the agent know about a skill before it opens it?
+
+<details>
+<summary>Show the answers</summary>
+
+- Middleware is normal code, so it always runs. A model can ignore its instructions.
+- Only the name and the description.
+
+</details>
+
+## Week 6: safety and helpers
+
+- Do [07.ToolApproval](../src/02-Intermediate/07.ToolApproval/README.md)
+- Do [08.BackgroundAgents](../src/02-Intermediate/08.BackgroundAgents/README.md)
+- Answer: Which tools should ask for approval?
+- Answer: What does a background agent know about your conversation?
+
+<details>
+<summary>Show the answers</summary>
+
+- Tools that send, pay, change or delete something, especially when you cannot undo it.
+- Only the text that the main agent sends it.
+
+</details>
+
+## Week 7: workflows
+
+- Do [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/README.md)
 - Do [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/README.md)
-- Do [03.Hosting](../src/03-Advanced/03.Hosting/README.md)
+- Answer: When is a workflow a better choice than an agent?
 - Answer: Why use two agents instead of one with longer instructions?
+
+<details>
+<summary>Show the answers</summary>
+
+- When you know the steps, and their order, in advance.
+- Each agent has one clear job, so it is easier to understand, test and change. The price is an extra call to the model.
+
+</details>
+
+## Week 8: a server and your own project
+
+- Do [03.Hosting](../src/03-Advanced/03.Hosting/README.md)
 - Answer: Why does the client send a conversation ID with each request?
+- Answer: What must you add before you put the agent online?
 - Build a small project of your own, with at least one tool and one session
 
 <details>
 <summary>Show the answers</summary>
 
-- Each agent has one clear job, so it is easier to understand, test and change. The price is an extra call to the model.
 - Each request stands alone. The ID tells the server which conversation to load.
+- Sign-in, a link between each conversation and its user, and a limit on the number of requests.
 
 </details>
 

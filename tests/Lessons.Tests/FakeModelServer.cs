@@ -10,7 +10,7 @@ namespace Lessons.Tests;
 /// <summary>
 /// A local stand-in for an OpenAI-compatible chat API. It gives fixed answers,
 /// so the tests need no API key and no real model. A test can also give a script: one item
-/// for each request, which is a tool to call, or null to answer with text.
+/// for each request that offers tools, which is a tool to call, or null to answer with text.
 /// </summary>
 internal sealed class FakeModelServer : IAsyncDisposable
 {
@@ -48,7 +48,7 @@ internal sealed class FakeModelServer : IAsyncDisposable
         JsonNode request = (await JsonNode.ParseAsync(http.Request.Body))!;
         Requests.Enqueue(request);
 
-        JsonObject message = _script.TryDequeue(out ToolCall? step)
+        JsonObject message = request["tools"] is not null && _script.TryDequeue(out ToolCall? step)
             ? step is null ? CreateText(request) : CreateToolCall(step)
             : CreateAnswer(request);
         string finishReason = message.ContainsKey("tool_calls") ? "tool_calls" : "stop";

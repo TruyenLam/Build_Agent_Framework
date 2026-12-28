@@ -106,6 +106,101 @@ public class LessonTests
     }
 
     [Fact]
+    public async Task Rag_sends_the_matching_document_with_the_question()
+    {
+        (string output, FakeModelServer server) = await RunAsync("02-Intermediate/04.Rag");
+
+        Assert.Contains("[search] returns.md", output);
+        Assert.Contains("[search] nothing found", output);
+        Assert.Contains("within 45 days", server.Requests.First().ToJsonString());
+        Assert.DoesNotContain("within 45 days", server.Requests.Last().ToJsonString());
+    }
+
+    [Fact]
+    public async Task Middleware_hides_email_addresses_and_blocks_a_tool_call()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/05.Middleware",
+            script:
+            [
+                new ToolCall("CancelOrder", """{"orderNumber":1001}"""), null,
+                new ToolCall("CancelOrder", """{"orderNumber":2002}"""), null,
+            ]);
+
+        JsonNode[] requests = [.. server.Requests];
+        Assert.All(requests, request => Assert.DoesNotContain("anna@example.com", request.ToJsonString()));
+        Assert.Contains("[email]", requests[0].ToJsonString());
+        Assert.Contains("[check] Allowed CancelOrder for order 1001", output);
+        Assert.Contains("Order 1001 is cancelled.", requests[1].ToJsonString());
+        Assert.Contains("[check] Blocked CancelOrder for order 2002", output);
+        Assert.Contains("Not allowed", requests[3].ToJsonString());
+        Assert.DoesNotContain("Order 2002 is cancelled.", requests[3].ToJsonString());
+    }
+
+    [Fact]
+    public async Task AgentSkills_loads_the_skill_only_when_the_model_asks()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/06.AgentSkills",
+            script:
+            [
+                new ToolCall("load_skill", """{"skillName":"thank-you-note"}"""),
+                new ToolCall("read_skill_resource", """{"skillName":"thank-you-note","resourceName":"references/style.md"}"""),
+                null,
+            ]);
+
+        JsonNode[] requests = [.. server.Requests];
+        Assert.Equal(3, requests.Length);
+        Assert.Contains("[skill] load_skill: thank-you-note", output);
+        Assert.Contains("thank-you-note", requests[0].ToJsonString());
+        Assert.DoesNotContain("Reply with the note only.", requests[0].ToJsonString());
+        Assert.Contains("Reply with the note only.", requests[1].ToJsonString());
+        Assert.DoesNotContain("Warm wishes", requests[1].ToJsonString());
+        Assert.Contains("Warm wishes", requests[2].ToJsonString());
+    }
+
+    [Theory]
+    [InlineData("y", true)]
+    [InlineData("n", false)]
+    public async Task ToolApproval_runs_the_tool_only_after_a_yes(string answer, bool runs)
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/07.ToolApproval",
+            input: answer + Environment.NewLine,
+            script: [new ToolCall("SendEmail", """{"to":"sam@example.com","text":"The meeting moves to 3 pm."}"""), null]);
+
+        Assert.Contains("The agent wants to call SendEmail", output);
+        Assert.Equal(runs, output.Contains("[tool] Email sent to sam@example.com"));
+        Assert.Equal(2, server.Requests.Count);
+        Assert.Contains("Tool said", output);
+        Assert.Equal(!runs, server.Requests.Last().ToJsonString().Contains("Do not try again."));
+    }
+
+    [Fact]
+    public async Task BackgroundAgents_gives_each_expert_a_task()
+    {
+        (string output, FakeModelServer server) = await RunAsync(
+            "02-Intermediate/08.BackgroundAgents",
+            script:
+            [
+                new ToolCall("background_agents_start_task", """{"agentName":"FoodExpert","input":"Lisbon food","description":"Food"}"""),
+                new ToolCall("background_agents_start_task", """{"agentName":"SightsExpert","input":"Lisbon sights","description":"Sights"}"""),
+                new ToolCall("background_agents_wait_for_first_completion", """{"taskIds":[1]}"""),
+                new ToolCall("background_agents_wait_for_first_completion", """{"taskIds":[2]}"""),
+                new ToolCall("background_agents_get_task_results", """{"taskId":1}"""),
+                new ToolCall("background_agents_get_task_results", """{"taskId":2}"""),
+                null,
+            ]);
+
+        Assert.Contains("[guide] background_agents_start_task: FoodExpert", output);
+        JsonNode[] experts = [.. server.Requests.Where(request => request["tools"] is null)];
+        Assert.Equal(2, experts.Length);
+        Assert.Contains(experts, request => request.ToJsonString().Contains("Lisbon food"));
+        Assert.Contains(experts, request => request.ToJsonString().Contains("Lisbon sights"));
+        Assert.Contains("Fake answer after 2 messages.", server.Requests.Last().ToJsonString());
+    }
+
+    [Fact]
     public async Task Hosting_keeps_conversations_apart()
     {
         await using FakeModelServer server = await FakeModelServer.StartAsync();

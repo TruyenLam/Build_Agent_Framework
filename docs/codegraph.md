@@ -20,6 +20,11 @@ flowchart LR
         I1["01.StructuredOutput"]
         I2["02.Memory"]
         I3["03.AgentHarness"]
+        I4["04.Rag"]
+        I5["05.Middleware"]
+        I6["06.AgentSkills"]
+        I7["07.ToolApproval"]
+        I8["08.BackgroundAgents"]
     end
     subgraph L3["03-Advanced"]
         A1["01.FirstWorkflow"]
@@ -77,6 +82,11 @@ sequenceDiagram
 | [01.StructuredOutput](../src/02-Intermediate/01.StructuredOutput/Program.cs) | `RunAsync<T>`, `AgentResponse<T>` |
 | [02.Memory](../src/02-Intermediate/02.Memory/Program.cs) | `AIContextProvider`, `AIContext`, `ChatClientAgentOptions` |
 | [03.AgentHarness](../src/02-Intermediate/03.AgentHarness/Program.cs) | `AsHarnessAgent`, `TodoProvider`, `AgentModeProvider` |
+| [04.Rag](../src/02-Intermediate/04.Rag/Program.cs) | `TextSearchProvider`, `TextSearchProviderOptions` |
+| [05.Middleware](../src/02-Intermediate/05.Middleware/Program.cs) | `AsBuilder`, `Use`, `FunctionInvocationContext` |
+| [06.AgentSkills](../src/02-Intermediate/06.AgentSkills/Program.cs) | `AgentSkillsProvider`, `SKILL.md` |
+| [07.ToolApproval](../src/02-Intermediate/07.ToolApproval/Program.cs) | `ApprovalRequiredAIFunction`, `ToolApprovalRequestContent` |
+| [08.BackgroundAgents](../src/02-Intermediate/08.BackgroundAgents/Program.cs) | `BackgroundAgentsProvider` |
 | [01.FirstWorkflow](../src/03-Advanced/01.FirstWorkflow/Program.cs) | `WorkflowBuilder`, `Executor<TInput, TOutput>`, `WorkflowEvent` |
 | [02.SequentialAgents](../src/03-Advanced/02.SequentialAgents/Program.cs) | `AgentWorkflowBuilder`, `TurnToken`, `AgentResponseUpdateEvent` |
 | [03.Hosting](../src/03-Advanced/03.Hosting/Program.cs) | `AddChatClientAgent`, `AgentSessionStore`, `AgentSessionStoreKey` |

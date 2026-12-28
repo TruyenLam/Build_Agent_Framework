@@ -14,6 +14,11 @@
     <Project Path="src/02-Intermediate/01.StructuredOutput/01.StructuredOutput.csproj" />
     <Project Path="src/02-Intermediate/02.Memory/02.Memory.csproj" />
     <Project Path="src/02-Intermediate/03.AgentHarness/03.AgentHarness.csproj" />
+    <Project Path="src/02-Intermediate/04.Rag/04.Rag.csproj" />
+    <Project Path="src/02-Intermediate/05.Middleware/05.Middleware.csproj" />
+    <Project Path="src/02-Intermediate/06.AgentSkills/06.AgentSkills.csproj" />
+    <Project Path="src/02-Intermediate/07.ToolApproval/07.ToolApproval.csproj" />
+    <Project Path="src/02-Intermediate/08.BackgroundAgents/08.BackgroundAgents.csproj" />
   </Folder>
   <Folder Name="/src/03-Advanced/">
     <Project Path="src/03-Advanced/01.FirstWorkflow/01.FirstWorkflow.csproj" />

@@ -23,14 +23,11 @@ Follow the lessons in order. Each one adds one new idea. The planned lessons are
 | [01. Structured output](../src/02-Intermediate/01.StructuredOutput/README.md) | Get data back instead of text |
 | [02. Memory](../src/02-Intermediate/02.Memory/README.md) | Remember facts in every conversation |
 | [03. Agent harness](../src/02-Intermediate/03.AgentHarness/README.md) | Let an agent plan a bigger task and carry it out |
-
-Planned:
-
-- [Answers from your own documents (RAG)](https://learn.microsoft.com/en-us/agent-framework/agents/rag)
-- [Middleware: add your own checks around an agent](https://learn.microsoft.com/en-us/agent-framework/concepts/agents/middleware/)
-- [Agent Skills: give an agent instructions that it loads when it needs them](https://learn.microsoft.com/en-us/agent-framework/agents/skills)
-- [Agent security](https://learn.microsoft.com/en-us/agent-framework/agents/security)
-- [Background agents: let an agent give work to other agents](https://learn.microsoft.com/en-us/agent-framework/agents/background-agents)
+| [04. Answers from your own documents (RAG)](../src/02-Intermediate/04.Rag/README.md) | Answer questions about texts the model has never seen |
+| [05. Middleware](../src/02-Intermediate/05.Middleware/README.md) | Add your own checks around an agent |
+| [06. Agent Skills](../src/02-Intermediate/06.AgentSkills/README.md) | Give an agent instructions that it loads when it needs them |
+| [07. Tool approval](../src/02-Intermediate/07.ToolApproval/README.md) | Ask a person before a tool runs |
+| [08. Background agents](../src/02-Intermediate/08.BackgroundAgents/README.md) | Let an agent give work to other agents |
 
 ## Advanced: workflows and several agents
 

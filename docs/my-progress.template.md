@@ -21,17 +21,34 @@ Copy this file to the main folder of the repository as `my-progress.md`. Tick th
 - [ ] 02-Intermediate, 02.Memory
 - [ ] Answer the questions of week 3
 
-## Week 4: longer tasks and workflows
+## Week 4: longer tasks and your own documents
 
 - [ ] 02-Intermediate, 03.AgentHarness
-- [ ] 03-Advanced, 01.FirstWorkflow
+- [ ] 02-Intermediate, 04.Rag
 - [ ] Answer the questions of week 4
 
-## Week 5: several agents, a server and your own project
+## Week 5: checks and skills
 
-- [ ] 03-Advanced, 02.SequentialAgents
-- [ ] 03-Advanced, 03.Hosting
+- [ ] 02-Intermediate, 05.Middleware
+- [ ] 02-Intermediate, 06.AgentSkills
 - [ ] Answer the questions of week 5
+
+## Week 6: safety and helpers
+
+- [ ] 02-Intermediate, 07.ToolApproval
+- [ ] 02-Intermediate, 08.BackgroundAgents
+- [ ] Answer the questions of week 6
+
+## Week 7: workflows
+
+- [ ] 03-Advanced, 01.FirstWorkflow
+- [ ] 03-Advanced, 02.SequentialAgents
+- [ ] Answer the questions of week 7
+
+## Week 8: a server and your own project
+
+- [ ] 03-Advanced, 03.Hosting
+- [ ] Answer the questions of week 8
 - [ ] Build a small project of my own
 
 ## My notes

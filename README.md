@@ -45,6 +45,11 @@ To use OpenAI, Azure OpenAI or another service, or to solve a problem, see [Setu
 | [01. Structured output](src/02-Intermediate/01.StructuredOutput/README.md) | Get data back instead of text |
 | [02. Memory](src/02-Intermediate/02.Memory/README.md) | Remember facts in every conversation |
 | [03. Agent harness](src/02-Intermediate/03.AgentHarness/README.md) | Let an agent plan a bigger task and carry it out |
+| [04. Answers from your own documents (RAG)](src/02-Intermediate/04.Rag/README.md) | Answer questions about texts the model has never seen |
+| [05. Middleware](src/02-Intermediate/05.Middleware/README.md) | Add your own checks around an agent |
+| [06. Agent Skills](src/02-Intermediate/06.AgentSkills/README.md) | Give an agent instructions that it loads when it needs them |
+| [07. Tool approval](src/02-Intermediate/07.ToolApproval/README.md) | Ask a person before a tool runs |
+| [08. Background agents](src/02-Intermediate/08.BackgroundAgents/README.md) | Let an agent give work to other agents |
 
 ## Advanced: workflows and several agents
 
